@@ -141,9 +141,9 @@ const Projects = () => {
             const isNext1 = offset === 1
             const isNext2 = offset === 2
 
-            let transform = ''
-            let opacity = ''
-            let zIndex = ''
+            let transform
+            let opacity
+            let zIndex
 
             if (isActive) {
               transform = 'translate-x-0 translate-y-0 scale-100 rotate-0'
