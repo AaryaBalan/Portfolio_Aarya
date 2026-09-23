@@ -681,7 +681,7 @@ footer>div {
   opacity:0;
   translate:0 25px;
   transition:opacity .7s,translate .7s}
-.reveal.revealed {
+.reveal[data-revealed="true"] {
   opacity:1;
   translate:0 0}
 .skip-link {
@@ -1096,26 +1096,6 @@ footer > div { font-size: 14px; }
 .technology-list .text-skill { justify-content: center; padding: 14px 10px; background: #ffffff05; line-height: 1.6; text-align: center; }
 .group-leadership .technology-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .experience-intro { color: var(--muted); max-width: 640px; font-size: 16px; line-height: 1.8; margin-top: 24px; }
-.zigzag-timeline { list-style: none; position: relative; padding: 35px 0 0; margin: 60px 0 0; }
-.zigzag-timeline:before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 50px; width: 2px; background: linear-gradient(#ff9950,#cb759d,#aa7bcb); }
-.zigzag-step { position: relative; width: 50%; padding: 0 55px 55px 0; }
-.zigzag-step:nth-child(even) { margin-left: 50%; padding: 0 0 55px 55px; }
-.zigzag-step:before { content: ''; position: absolute; width: 55px; height: 2px; background: #be7d91; right: 0; top: 32px; }
-.zigzag-step:nth-child(even):before { left: 0; right: auto; }
-.zigzag-dot { position: absolute; width: 42px; height: 42px; top: 12px; right: -21px; border: 1px solid #ee9a65; border-radius: 50%; display: grid; place-items: center; background: #241725; color: #ffbb87; font-size: 13px; box-shadow: 0 0 0 8px #0b0a0d; z-index: 2; }
-.zigzag-step:nth-child(even) .zigzag-dot { left: -21px; right: auto; }
-.experience-card { padding: 28px; border: 1px solid #ffffff30; border-radius: 18px; background: linear-gradient(145deg,#281b2b,#121016); position: relative; transition: border-color .3s,box-shadow .3s,transform .3s; }
-.experience-card:hover,.experience-card:focus-within { border-color: #f6a060; box-shadow: 0 12px 45px #c35b871a; transform: translateY(-4px); }
-.experience-meta { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; color: #dac2db; font-size: 12px; margin-bottom: 23px; }
-.experience-meta span:last-child { color: #f0ae7b; }
-.experience-card h2 { font-size: clamp(23px,2.4vw,34px); letter-spacing: -1px; margin: 12px 0 22px; }
-.experience-description { padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.85; }
-.experience-description li + li { margin-top: 12px; }
-.stack-toggle { background: transparent; border-top: 1px solid var(--line); width: 100%; display: flex; justify-content: space-between; padding: 18px 0 0; margin-top: 24px; font-size: 14px; color: #ffbc86; text-align: left; }
-.role-stack { margin-top: 20px; animation: arrival .25s both; }
-.role-stack p { font-size: 12px; color: #dacddd; }
-.role-stack ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 13px 0 0; }
-.role-stack li { font-size: 12px; padding: 8px 10px; border: 1px solid #eaa17250; border-radius: 6px; background: #f5a2710c; }
 .walking-section { height: 240svh; position: relative; background: radial-gradient(ellipse at 70% 50%,#4b254c70,transparent 65%); }
 .walking-sticky { height: 100svh; min-height: 620px; position: sticky; top: 0; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; overflow: hidden; padding: 60px 5%; }
 .walking-copy { position: relative; z-index: 2; }
@@ -1132,10 +1112,6 @@ footer > div { font-size: 14px; }
 .walking-static { height: auto; }
 .walking-static .walking-sticky { position: relative; }
 @media(max-width:1000px) {
-  .zigzag-step { padding-right: 35px; }
-  .zigzag-step:nth-child(even) { padding-left: 35px; }
-  .zigzag-step:before { width: 35px; }
-  .experience-card { padding: 23px; }
 }
 @media(max-width:760px) {
   .hero-art { inset: 75px 0 auto; height: 490px; }
@@ -1147,13 +1123,6 @@ footer > div { font-size: 14px; }
   .technology-list li { font-size: 12px; }
   .technology-icon { width: 50px; height: 50px; }
   .group-leadership .technology-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .zigzag-timeline { margin-top: 35px; }
-  .zigzag-timeline:before { left: 17px; }
-  .zigzag-step,.zigzag-step:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 35px 53px; }
-  .zigzag-step:before,.zigzag-step:nth-child(even):before { left: 18px; right: auto; width: 35px; }
-  .zigzag-dot,.zigzag-step:nth-child(even) .zigzag-dot { left: 0; right: auto; width: 35px; height: 35px; top: 15px; font-size: 11px; }
-  .experience-card { padding: 22px 18px; }
-  .experience-description { font-size: 14px; }
   .walking-section { height: 210svh; }
   .walking-sticky { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); min-height: 700px; padding: 35px 6% 45px; }
   .walking-copy h2 { font-size: 34px; }
@@ -1164,3 +1133,75 @@ footer > div { font-size: 14px; }
   .walking-static { height: auto; }
 }
 @media(prefers-reduced-motion:reduce) { .walking-section { height: auto; } .walking-sticky { position: relative; } }
+
+/* Experience: alternating comic-cover cards with opposite-side skill panels. */
+.experience-page { background: radial-gradient(ellipse at 12% 20%,#74374919,transparent 48%),radial-gradient(ellipse at 90% 65%,#63396820,transparent 48%); }
+.experience-heading { display: flex; justify-content: space-between; gap: 35px; align-items: center; }
+.experience-heading .page-title { font-weight: 900; letter-spacing: -2.5px; }
+.experience-heading-note { display: flex; align-items: center; gap: 20px; transform: rotate(-4deg); padding: 18px 25px; border: 1px solid #fca37260; background: #261722; }
+.experience-heading-note > span { color: #ffa76f; font-size: 30px; }
+.experience-heading-note p { color: #e6d6dd; font-size: 14px; line-height: 1.6; }
+.zigzag-timeline { list-style: none; position: relative; padding: 15px 0; margin: 65px 0 0; }
+.zigzag-timeline:before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: linear-gradient(#ff9b61,#e187a4 55%,#a278cd); }
+.zigzag-step { --role-accent: #ffad77; position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 100px; padding-bottom: 80px; align-items: center; }
+.zigzag-step:nth-child(even) { --role-accent: #e59dcd; }
+.zigzag-step:last-child { padding-bottom: 20px; }
+.zigzag-step:before { content: ''; position: absolute; left: calc(50% - 50px); top: 52px; width: 50px; height: 2px; background: var(--role-accent); }
+.zigzag-step:nth-child(even):before { left: 50%; }
+.zigzag-dot { position: absolute; left: calc(50% - 21px); top: 31px; width: 42px; height: 42px; display: grid; place-items: center; background: #21141f; border: 1px solid var(--role-accent); color: var(--role-accent); font-size: 13px; font-weight: 700; transform: rotate(45deg); box-shadow: 0 0 0 7px #0b0a0d; z-index: 2; transition: background .25s,color .25s; }
+.is-active .zigzag-dot { background: var(--role-accent); color: #201220; }
+.experience-card { grid-column: 1; grid-row: 1; position: relative; overflow: hidden; padding: 28px; background: linear-gradient(135deg,#3b2531,#18121e 65%); border: 1px solid #c6816d65; border-top: 4px solid var(--role-accent); box-shadow: 8px 8px 0 #0006; transition: transform .3s,border-color .3s,box-shadow .3s; }
+.zigzag-step:nth-child(even) .experience-card { grid-column: 2; background: linear-gradient(225deg,#38243d,#17121e 65%); }
+.experience-card:before { content: ''; position: absolute; width: 160px; height: 160px; right: -60px; top: 0; background-image: radial-gradient(#f5d2c21c 1px,transparent 1px); background-size: 6px 6px; transform: rotate(-15deg); pointer-events: none; }
+.experience-card:after { content: ''; position: absolute; bottom: 0; right: 0; border-style: solid; border-width: 0 0 17px 17px; border-color: transparent transparent var(--role-accent) transparent; pointer-events: none; }
+.is-active .experience-card,.experience-card:focus-within { transform: translateY(-4px); border-color: var(--role-accent); box-shadow: 8px 12px 0 #0006,0 0 40px #c35b8712; }
+.experience-card-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.experience-date { background: var(--role-accent); color: #241622; padding: 8px 11px; font-size: 12px; font-weight: 700; transform: rotate(-2deg); }
+.experience-index { font-family: Impact,sans-serif; font-size: 58px; line-height: 1; color: #ffffff12; -webkit-text-stroke: 1px #e5c2d247; }
+.experience-card .company { color: var(--role-accent); font-size: 12px; font-weight: 700; }
+.experience-card h2 { font-size: clamp(24px,2.7vw,39px); line-height: 1.08; font-weight: 800; letter-spacing: -1.2px; margin: 12px 0 15px; }
+.experience-type { font-size: 11px; color: #e6cfdd; display: inline-block; border: 1px solid #ffffff35; padding: 5px 9px; }
+.experience-description { padding-left: 18px; color: #d0c4d3; font-size: 14px; line-height: 1.85; margin-top: 24px; }
+.experience-description li + li { margin-top: 12px; }
+.experience-description li::marker { color: var(--role-accent); }
+.stack-toggle { background: transparent; border-top: 1px solid #ffffff30; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 18px 0 0; margin-top: 24px; font-size: 14px; color: var(--role-accent); text-align: left; }
+.stack-toggle small { color: #baaabe; font-size: 11px; margin-left: 12px; }
+.stack-toggle > span:last-child { font-size: 25px; }
+.opposite-stack { grid-column: 2; grid-row: 1; position: relative; padding: 30px 25px; opacity: 0; visibility: hidden; transform: translateX(-18px) rotate(-2deg); transition: opacity .3s,transform .4s,visibility .3s; border-left: 2px solid var(--role-accent); background: linear-gradient(90deg,#ae5c7020,transparent); }
+.zigzag-step:nth-child(even) .opposite-stack { grid-column: 1; border-left: 0; border-right: 2px solid var(--role-accent); background: linear-gradient(270deg,#985bad20,transparent); transform: translateX(18px) rotate(2deg); }
+.is-active .opposite-stack { opacity: 1; visibility: visible; transform: translateX(0) rotate(0); }
+.zigzag-step:nth-child(even).is-active .opposite-stack { transform: translateX(0) rotate(0); }
+.stack-overline { color: var(--role-accent); font-size: 11px; letter-spacing: 1.5px; }
+.opposite-stack h3 { margin: 17px 0; font-family: 'Space Grotesk',sans-serif; font-size: clamp(25px,2.7vw,38px); font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
+.opposite-stack h3 span { color: var(--role-accent); }
+.stack-context { font-size: 13px; line-height: 1.7; color: #cbb9cf; }
+.experience-stack-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 25px 0; }
+.experience-stack-list li { display: flex; align-items: center; gap: 10px; background: #17101de0; border: 1px solid #c59ca943; padding: 10px 13px; font-size: 13px; color: #f6e8ed; }
+.stack-logo { display: grid; place-items: center; background: #fff2e5; width: 33px; height: 33px; border-radius: 5px; flex-shrink: 0; }
+.stack-mark { color: var(--role-accent); font-size: 17px; }
+.stack-footnote { font-size: 12px; color: #c2a9c4; }
+.experience-next { border-top: 1px solid var(--line); padding-top: 30px; margin-top: 35px; display: flex; justify-content: space-between; gap: 25px; color: #d4b9ce; }
+@media(max-width:1050px) {
+  .zigzag-step { gap: 70px; }
+  .zigzag-step:before { left: calc(50% - 35px); width: 35px; }
+  .experience-card { padding: 23px; }
+  .opposite-stack { padding: 25px 18px; }
+  .experience-heading-note { display: none; }
+}
+@media(max-width:760px) {
+  .zigzag-timeline { margin-top: 40px; }
+  .zigzag-timeline:before { left: 17px; }
+  .zigzag-step { display: block; padding: 0 0 40px 48px; }
+  .zigzag-step:before,.zigzag-step:nth-child(even):before { left: 17px; top: 42px; width: 31px; }
+  .zigzag-dot { left: 2px; top: 27px; width: 30px; height: 30px; font-size: 11px; }
+  .experience-card { padding: 22px 18px; }
+  .experience-card h2 { font-size: 28px; }
+  .experience-date { font-size: 10px; }
+  .experience-index { font-size: 45px; }
+  .experience-description { font-size: 14px; }
+  .opposite-stack,.zigzag-step:nth-child(even) .opposite-stack { display: none; border-left: 2px solid var(--role-accent); border-right: 0; margin-top: 20px; background: linear-gradient(90deg,#ae5c7020,transparent); }
+  .is-active .opposite-stack,.zigzag-step:nth-child(even).is-active .opposite-stack { display: block; }
+  .opposite-stack h3 { font-size: 27px; }
+  .experience-stack-list li { font-size: 12px; padding: 9px 10px; }
+  .experience-next { flex-direction: column; font-size: 14px; }
+}

@@ -31,7 +31,9 @@ function App() {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('revealed')
+          // Keep scroll visibility independent of React-managed hover classes.
+          entry.target.dataset.revealed = 'true'
+          observer.unobserve(entry.target)
         }
       })
     }, { threshold: 0.12 })
