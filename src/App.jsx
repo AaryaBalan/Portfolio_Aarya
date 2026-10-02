@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import city from './assets/aarya-city.webp'
 import portrait from './assets/aarya-portrait.webp'
 import SkillsPage from './components/SkillsPage'
+import AboutProcess from './components/AboutProcess'
 import ExperiencePage from './components/ExperiencePage'
 import WalkingScene from './components/WalkingScene'
 import resume from './assets/Aarya_resume.pdf'
@@ -118,8 +119,9 @@ function App() {
           <div className="section-kicker reveal"><span>01 / ABOUT ME</span><span>DEVELOPER, TEAMMATE, AND CURIOUS LEARNER</span></div>
           <div className="about-grid">
             <div className="character-card reveal"><img src={portrait} alt="Illustrated portrait of Aarya Balan in a striped shirt, with his hand resting on his hair" /><span className="file-label">AARYA BALAN</span><div className="photo-caption"><span>A LITTLE ABOUT ME</span><strong>Built on curiosity.</strong></div></div>
-            <div className="about-copy reveal"><h1 className="page-title">I ENJOY BUILDING<br /><span className="gradient-text">USEFUL SOFTWARE.</span></h1><p>I’m Aarya, a full stack developer turning ambitious ideas into useful digital experiences. From the interface you touch to the systems you don’t see, I love connecting every piece.</p><p>My world is React, reliable APIs, thoughtful design, and the occasional late-night debugging session. I build, lead teams, and keep learning along the way.</p><div className="about-facts"><div><strong>Full stack</strong><span>FROM INTERFACE TO DATABASE</span></div><div><strong>Builder mindset</strong><span>FROM FIRST IDEA TO LAUNCH</span></div></div><a className="text-link" href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer">VIEW MY GITHUB <Arrow /></a></div>
+            <div className="about-copy reveal"><h1 className="page-title">I ENJOY BUILDING<br /><span className="gradient-text">USEFUL SOFTWARE.</span></h1><p>I’m Aarya, a full stack developer turning ambitious ideas into useful digital experiences. From the interface you touch to the systems you don’t see, I love connecting every piece.</p><p>My world is React, reliable APIs, thoughtful design, and the occasional late-night debugging session. I build, lead teams, and keep learning along the way.</p><div className="about-facts"><div><strong>Full stack</strong><span>FROM INTERFACE TO DATABASE</span></div><div><strong>Builder mindset</strong><span>FROM FIRST IDEA TO LAUNCH</span></div></div><div className="about-social-links"><a className="text-link" href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer">VIEW MY GITHUB <Arrow /></a><a className="about-linkedin" href="https://www.linkedin.com/in/aaryabalan/" target="_blank" rel="noopener noreferrer"><span className="linkedin-mark" aria-hidden="true">in</span>CONNECT ON LINKEDIN <Arrow /></a></div></div>
           </div>
+          <AboutProcess />
         </section>
         )}
         {active === 'projects' && (
