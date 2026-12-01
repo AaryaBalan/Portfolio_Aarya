@@ -9,14 +9,10 @@ const flexMessages = [
 ]
 
 const PasswordGate = ({ onUnlock }) => {
-  const [flexMsg, setFlexMsg] = useState(null)
+  const [flexMsg] = useState(() => flexMessages[Math.floor(Math.random() * flexMessages.length)])
   const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
-    // Pick a random flex message on mount
-    const msg = flexMessages[Math.floor(Math.random() * flexMessages.length)]
-    setFlexMsg(msg)
-
     // Trigger the exit animation after 3.5 seconds
     const exitTimer = setTimeout(() => {
       setIsLeaving(true)

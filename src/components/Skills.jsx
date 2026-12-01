@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { SparkleIcon } from './Icons'
 
 const skillGroups = [
   {
@@ -133,7 +131,7 @@ const Skills = () => {
         {/* Massive Bento Box Masonry Grid */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 md:gap-8 space-y-4 sm:space-y-6 md:space-y-8">
           
-          {skillGroups.map((group, idx) => (
+          {skillGroups.map((group) => (
             <div 
               key={group.id}
               className={`group relative flex flex-col justify-start overflow-hidden bg-[#080808] border ${group.accent} rounded-[1.8rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 transition-all duration-500 hover:scale-[1.01] hover:shadow-[0_0_40px_rgba(0,0,0,0.8)] break-inside-avoid`}

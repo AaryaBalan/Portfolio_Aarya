@@ -29,15 +29,11 @@ const generateViewData = (baseProbability = 0.2) => {
 }
 
 const Activity = () => {
-  const [devData, setDevData] = useState([])
-  const [viewData, setViewData] = useState([])
+  const [devData, setDevData] = useState(generateCombinedDevData)
+  const [viewData] = useState(() => generateViewData(0.25))
   const [isLoadingRealData, setIsLoadingRealData] = useState(true)
 
   useEffect(() => {
-    // 1. Set Mock Data initially
-    setDevData(generateCombinedDevData())
-    setViewData(generateViewData(0.25))
-
     // 2. Fetch Real Data
     const fetchRealData = async () => {
       try {
