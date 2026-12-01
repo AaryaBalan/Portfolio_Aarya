@@ -86,13 +86,13 @@ const WORK_STEPS = [
 
 function SectionHeader({ num, label, title, accentClass = 'text-[#355CFF]' }) {
   return (
-    <div className="mb-10 flex flex-col gap-2 border-b border-[#C8C4B9] pb-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[#66645F]">
+    <div className="mb-10 flex flex-col gap-2 border-b border-[var(--color-grid)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[var(--color-secondary)]">
         <span className={`font-semibold ${accentClass}`}>({num})</span>
         <span>/</span>
         <span>{label}</span>
       </div>
-      <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+      <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
         {title}
       </h2>
     </div>
@@ -111,6 +111,24 @@ function CornerCrosshairs() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('aarya-theme') === 'dark' ? 'dark' : 'light'
+    } catch {
+      return 'light'
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    try {
+      localStorage.setItem('aarya-theme', theme)
+    } catch {
+      /* Storage may be unavailable in restricted contexts. */
+    }
+  }, [theme])
+
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
   const [globeOpen, setGlobeOpen] = useState(false)
@@ -180,6 +198,8 @@ export default function App() {
     }
   }
 
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+
   const prevIndex = (projectIndex - 1 + projects.length) % projects.length
   const nextIndex = (projectIndex + 1) % projects.length
   const prevProject = () => setProjectIndex(prevIndex)
@@ -188,21 +208,21 @@ export default function App() {
   const currentStep = WORK_STEPS[selectedStep]
 
   return (
-    <div className="min-h-screen bg-[#EAE6DC] text-[#111111]">
+    <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--color-ink)] transition-colors duration-300">
       <a className="skip-link" href="#hero">
         Skip to content
       </a>
 
       {/* Fixed Editorial Top Bar */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#C8C4B9] bg-[#EAE6DC]/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--color-grid)] bg-[var(--bg-header)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-8">
           <a href="#hero" className="group flex items-center gap-3">
             <span className="h-2.5 w-2.5 rounded-full bg-[#E85D3F] transition-transform group-hover:scale-125" aria-hidden="true" />
             <div className="flex flex-col leading-none">
-              <span className="font-display text-base font-extrabold tracking-tight text-[#111111]">
+              <span className="font-display text-base font-extrabold tracking-tight text-[var(--color-ink)]">
                 AARYA BALAN
               </span>
-              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#66645F]">
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--color-secondary)]">
                 Full Stack Developer
               </span>
             </div>
@@ -214,19 +234,30 @@ export default function App() {
                 key={item.id}
                 href={`#${item.id}`}
                 aria-current={activeSection === item.id ? 'true' : undefined}
-                className="border-b-2 border-transparent py-1 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] transition-colors hover:text-[#111111]"
+                className="border-b-2 border-transparent py-1 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)] transition-colors hover:text-[var(--color-ink)]"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              aria-pressed={theme === 'dark'}
+              className="inline-flex items-center gap-1.5 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2.5 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+            >
+              <span aria-hidden="true">{theme === 'dark' ? '☀' : '◐'}</span>
+              <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+
             <a
               href={resume}
               target="_blank"
               rel="noreferrer"
-              className="hidden border border-[#111111] px-3 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white sm:inline-flex"
+              className="hidden border border-[var(--color-ink)] px-3 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-ink)] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white sm:inline-flex"
             >
               Resume ↗
             </a>
@@ -235,7 +266,7 @@ export default function App() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label="Open navigation menu"
-              className="inline-flex items-center gap-2 border border-[#111111] bg-[#111111] px-3.5 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#EAE6DC] transition-colors hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-white"
+              className="inline-flex items-center gap-2 border border-[var(--color-ink)] bg-[var(--color-ink)] px-3.5 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--bg-paper)] transition-colors hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-white"
             >
               <span>Index</span>
               <span aria-hidden="true">☰</span>
@@ -309,7 +340,7 @@ export default function App() {
       <main className="mx-auto max-w-6xl px-4 pt-24 sm:px-8">
         {/* HERO SECTION */}
         <section id="hero" tabIndex={-1} className="pb-20 pt-6 outline-none sm:pb-28 sm:pt-10">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#C8C4B9] pb-3 font-mono-tech text-[11px] uppercase tracking-widest text-[#66645F]">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-grid)] pb-3 font-mono-tech text-[11px] uppercase tracking-widest text-[var(--color-secondary)]">
             <div className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
               <span>Chennai, India · Open to work</span>
@@ -322,27 +353,27 @@ export default function App() {
               <p className="mb-3 font-mono-tech text-xs uppercase tracking-widest text-[#E85D3F]">
                 Hello, I’m Aarya Balan
               </p>
-              <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#111111] sm:text-6xl lg:text-7xl">
+              <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[var(--color-ink)] sm:text-6xl lg:text-7xl">
                 Full Stack
                 <br />
-                <span className="text-[#355CFF]">Developer.</span>
+                <span className="text-[var(--color-accent)]">Developer.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#111111]/85 sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed opacity-85 sm:text-lg">
                 I build websites, mobile apps, and reliable backends. Right now, I’m leading technical projects at{' '}
-                <strong className="font-semibold text-[#111111]">Asymmetric</strong> and turning ideas into software that is simple and useful.
+                <strong className="font-semibold text-[var(--color-ink)]">Asymmetric</strong> and turning ideas into software that is simple and useful.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 bg-[#E85D3F] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#111111]"
+                  className="inline-flex items-center gap-2 bg-[#E85D3F] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                 >
                   <span>See My Projects</span>
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 border border-[#111111] px-6 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white"
+                  className="inline-flex items-center gap-2 border border-[var(--color-ink)] px-6 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-ink)] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white"
                 >
                   <span>Get in Touch</span>
                   <span aria-hidden="true">↗</span>
@@ -351,29 +382,29 @@ export default function App() {
                   href={resume}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2 py-3 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] underline underline-offset-4 transition-colors hover:text-[#7C3AED]"
+                  className="inline-flex items-center gap-1.5 px-2 py-3 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)] underline underline-offset-4 transition-colors hover:text-[#7C3AED]"
                 >
                   <span>Resume</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
 
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#C8C4B9] pt-6 sm:grid-cols-3">
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[var(--color-grid)] pt-6 sm:grid-cols-3">
                 <div>
                   <div className="font-display text-2xl font-extrabold text-[#E85D3F]">7+</div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
                     Shipped Projects
                   </div>
                 </div>
                 <div>
                   <div className="font-display text-2xl font-extrabold text-[#0D9488]">Top 30</div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
                     Google AdMob Finalist
                   </div>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <div className="font-display text-2xl font-extrabold text-[#7C3AED]">Since ’23</div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
                     Building & Leading
                   </div>
                 </div>
@@ -381,9 +412,9 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/60 p-4 sm:p-6">
+              <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-4 sm:p-6">
                 <CornerCrosshairs />
-                <div className="bg-blueprint-grid relative overflow-hidden border border-[#C8C4B9] bg-[#EAE6DC]">
+                <div className="bg-blueprint-grid relative overflow-hidden border border-[var(--color-grid)] bg-[var(--bg-paper)]">
                   <img
                     src={heroPortrait}
                     alt="Aarya Balan smiling in a striped shirt"
@@ -391,7 +422,7 @@ export default function App() {
                     className="mx-auto aspect-[4/5] w-full object-cover object-top"
                   />
                 </div>
-                <div className="mt-3 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                <div className="mt-3 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[var(--color-secondary)]">
                   <span>Aarya Balan</span>
                   <span className="text-[#0D9488]">Builder & Teammate</span>
                 </div>
@@ -401,7 +432,7 @@ export default function App() {
         </section>
 
         {/* PROJECTS SECTION — CARDS ON TOP WITH SIDE NAV & SIDE-CARD OPACITY, GLOBE BELOW */}
-        <section id="projects" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+        <section id="projects" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
           <SectionHeader num="01" label="Projects" title="Things I’ve Built" accentClass="text-[#E85D3F]" />
 
           <div className="flex flex-col items-center">
@@ -413,7 +444,7 @@ export default function App() {
                     type="button"
                     onClick={prevProject}
                     aria-label="Previous project"
-                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[#111111] bg-[#EAE6DC] text-base font-bold text-[#111111] shadow transition-colors hover:bg-[#111111] hover:text-[#EAE6DC]"
+                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--color-ink)] bg-[var(--bg-paper)] text-base font-bold text-[var(--color-ink)] shadow transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                   >
                     ←
                   </button>
@@ -448,12 +479,12 @@ export default function App() {
                             opacity,
                             zIndex,
                           }}
-                          className={`absolute top-1/2 left-1/2 flex h-[390px] w-[280px] flex-col justify-between border-2 bg-[#EAE6DC] p-5 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[390px] sm:p-6 ${
+                          className={`absolute top-1/2 left-1/2 flex h-[390px] w-[280px] flex-col justify-between border-2 bg-[var(--bg-paper)] p-5 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[390px] sm:p-6 ${
                             isCenter
                               ? `${accent.border} cursor-default`
                               : isSide
-                                ? 'cursor-pointer border-[#C8C4B9] hover:opacity-65'
-                                : 'pointer-events-none border-[#C8C4B9]'
+                                ? 'cursor-pointer border-[var(--color-grid)] hover:opacity-65'
+                                : 'pointer-events-none border-[var(--color-grid)]'
                           }`}
                         >
                           <div className={`absolute inset-x-0 top-0 h-1.5 ${accent.bar}`} aria-hidden="true" />
@@ -470,25 +501,25 @@ export default function App() {
                                     e.stopPropagation()
                                     setGlobeOpen(false)
                                   }}
-                                  className="border border-[#C8C4B9] bg-[#E2DDD1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                                  className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                                 >
                                   Close ✕
                                 </button>
                               ) : (
-                                <span className="truncate text-[10px] uppercase tracking-wider text-[#66645F]">
+                                <span className="truncate text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">
                                   {project.subtitle}
                                 </span>
                               )}
                             </div>
 
-                            <h3 className="font-display text-2xl font-extrabold text-[#111111]">
+                            <h3 className="font-display text-2xl font-extrabold text-[var(--color-ink)]">
                               {project.title}
                             </h3>
-                            <div className="mt-0.5 truncate font-mono-tech text-[11px] text-[#66645F]">
+                            <div className="mt-0.5 truncate font-mono-tech text-[11px] text-[var(--color-secondary)]">
                               {project.subtitle}
                             </div>
 
-                            <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-[#66645F] sm:text-sm">
+                            <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-[var(--color-secondary)] sm:text-sm">
                               {project.description}
                             </p>
 
@@ -496,7 +527,7 @@ export default function App() {
                               {project.tags.slice(0, 4).map((tag) => (
                                 <span
                                   key={tag}
-                                  className="border border-[#C8C4B9] bg-[#E2DDD1]/60 px-2 py-0.5 font-mono-tech text-[10px] text-[#111111]"
+                                  className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--color-ink)]"
                                 >
                                   {tag}
                                 </span>
@@ -504,7 +535,7 @@ export default function App() {
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-4 border-t border-[#C8C4B9] pt-3 text-xs uppercase tracking-wider">
+                          <div className="flex flex-wrap items-center gap-4 border-t border-[var(--color-grid)] pt-3 text-xs uppercase tracking-wider">
                             {project.link && project.link !== '#' && (
                               <a
                                 href={project.link}
@@ -524,7 +555,7 @@ export default function App() {
                                 rel="noreferrer"
                                 tabIndex={isCenter ? 0 : -1}
                                 onClick={(e) => e.stopPropagation()}
-                                className="font-semibold text-[#111111] hover:underline"
+                                className="font-semibold text-[var(--color-ink)] hover:underline"
                               >
                                 GitHub ↗
                               </a>
@@ -540,7 +571,7 @@ export default function App() {
                     type="button"
                     onClick={nextProject}
                     aria-label="Next project"
-                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[#111111] bg-[#E85D3F] text-base font-bold text-white shadow transition-colors hover:bg-[#111111]"
+                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--color-ink)] bg-[#E85D3F] text-base font-bold text-white shadow transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                   >
                     →
                   </button>
@@ -548,7 +579,7 @@ export default function App() {
               </div>
             )}
 
-            {/* Globe stays visible below */}
+            {/* Globe stays visible below and toggles open/close */}
             <div className={`transition-all duration-500 ease-out ${globeOpen ? 'scale-90' : 'scale-100'}`}>
               <ProjectGlobe
                 isOpen={globeOpen}
@@ -566,55 +597,55 @@ export default function App() {
         </section>
 
         {/* ABOUT & HOW I WORK SECTION */}
-        <section id="about" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+        <section id="about" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
           <SectionHeader num="02" label="About" title="A Little About Me" accentClass="text-[#0D9488]" />
 
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/50 p-4">
+              <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-4">
                 <CornerCrosshairs />
                 <img
                   src={stickerPortrait}
                   alt="Illustrated portrait of Aarya Balan"
                   className="mx-auto w-full max-w-xs object-contain"
                 />
-                <div className="mt-3 border-t border-[#C8C4B9] pt-3 font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
+                <div className="mt-3 border-t border-[var(--color-grid)] pt-3 font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
                   Built on curiosity.
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-8">
-              <h3 className="font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+              <h3 className="font-display text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
                 I enjoy building useful software.
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-[#111111]/85 sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed opacity-85 sm:text-lg">
                 I’m Aarya, a full stack developer turning ideas into digital products people actually enjoy using. From the screens you tap to the servers running behind the scenes, I love connecting every piece.
               </p>
-              <p className="mt-4 text-base leading-relaxed text-[#66645F] sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary)] sm:text-lg">
                 Most days you’ll find me writing React, building clean APIs, mentoring teammates, and learning something new along the way.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="border border-[#C8C4B9] border-l-4 border-l-[#0D9488] bg-[#E2DDD1]/40 p-5">
+                <div className="border border-[var(--color-grid)] border-l-4 border-l-[#0D9488] bg-[var(--bg-paper-soft)] p-5">
                   <div className="font-mono-tech text-xs uppercase tracking-wider text-[#0D9488]">
                     Full Stack
                   </div>
-                  <div className="mt-1 font-display text-lg font-bold text-[#111111]">
+                  <div className="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
                     From interface to database
                   </div>
-                  <p className="mt-1 text-sm text-[#66645F]">
+                  <p className="mt-1 text-sm text-[var(--color-secondary)]">
                     Comfortable building both the visual UI and the backend logic.
                   </p>
                 </div>
-                <div className="border border-[#C8C4B9] border-l-4 border-l-[#D97706] bg-[#E2DDD1]/40 p-5">
+                <div className="border border-[var(--color-grid)] border-l-4 border-l-[#D97706] bg-[var(--bg-paper-soft)] p-5">
                   <div className="font-mono-tech text-xs uppercase tracking-wider text-[#D97706]">
                     Builder Mindset
                   </div>
-                  <div className="mt-1 font-display text-lg font-bold text-[#111111]">
+                  <div className="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
                     From first idea to launch
                   </div>
-                  <p className="mt-1 text-sm text-[#66645F]">
+                  <p className="mt-1 text-sm text-[var(--color-secondary)]">
                     I like taking rough ideas, working with teams, and shipping real apps.
                   </p>
                 </div>
@@ -625,7 +656,7 @@ export default function App() {
                   href="https://github.com/AaryaBalan"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#E85D3F] underline underline-offset-4 transition-colors hover:text-[#111111]"
+                  className="text-[#E85D3F] underline underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
                 >
                   View GitHub ↗
                 </a>
@@ -633,7 +664,7 @@ export default function App() {
                   href="https://www.linkedin.com/in/aaryabalan/"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#0D9488] underline underline-offset-4 transition-colors hover:text-[#111111]"
+                  className="text-[#0D9488] underline underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
                 >
                   Connect on LinkedIn ↗
                 </a>
@@ -642,17 +673,17 @@ export default function App() {
           </div>
 
           {/* Interactive 4-Step Process */}
-          <div className="mt-16 border border-[#C8C4B9] bg-[#E2DDD1]/35 p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#C8C4B9] pb-4">
+          <div className="mt-16 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-6 sm:p-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-grid)] pb-4">
               <div>
                 <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D9488]">
                   How I Work
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-extrabold text-[#111111]">
+                <h3 className="mt-1 font-display text-2xl font-extrabold text-[var(--color-ink)]">
                   Curiosity, made practical.
                 </h3>
               </div>
-              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#66645F]">
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)]">
                 Pick a step
               </span>
             </div>
@@ -669,8 +700,8 @@ export default function App() {
                       aria-pressed={isSelected}
                       className={`flex items-center justify-between border px-4 py-3 text-left transition-colors ${
                         isSelected
-                          ? 'border-[#111111] bg-[#111111] text-[#EAE6DC]'
-                          : 'border-[#C8C4B9] bg-[#EAE6DC] text-[#111111] hover:border-[#0D9488]'
+                          ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--bg-paper)]'
+                          : 'border-[var(--color-grid)] bg-[var(--bg-paper)] text-[var(--color-ink)] hover:border-[#0D9488]'
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -687,27 +718,27 @@ export default function App() {
                 })}
               </div>
 
-              <div className="border border-[#C8C4B9] bg-[#EAE6DC] p-6 lg:col-span-8" aria-live="polite">
+              <div className="border border-[var(--color-grid)] bg-[var(--bg-paper)] p-6 lg:col-span-8" aria-live="polite">
                 <div className={`font-mono-tech text-xs uppercase tracking-widest ${currentStep.accent}`}>
                   Step 0{selectedStep + 1} / {currentStep.title}
                 </div>
-                <h4 className="mt-2 font-display text-2xl font-extrabold text-[#111111]">
+                <h4 className="mt-2 font-display text-2xl font-extrabold text-[var(--color-ink)]">
                   {currentStep.heading}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#66645F] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--color-secondary)] sm:text-base">
                   {currentStep.description}
                 </p>
 
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {currentStep.labels.map((label, i) => (
-                    <div key={label} className="border border-[#C8C4B9] bg-[#E2DDD1]/40 p-3">
+                    <div key={label} className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-3">
                       <div className={`font-mono-tech text-[10px] ${currentStep.accent}`}>0{i + 1}</div>
-                      <div className="mt-1 text-xs font-medium text-[#111111] sm:text-sm">{label}</div>
+                      <div className="mt-1 text-xs font-medium text-[var(--color-ink)] sm:text-sm">{label}</div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-5 font-mono-tech text-xs text-[#66645F]">
+                <div className="mt-5 font-mono-tech text-xs text-[var(--color-secondary)]">
                   ✦ {currentStep.note}
                 </div>
               </div>
@@ -716,7 +747,7 @@ export default function App() {
         </section>
 
         {/* SKILLS SECTION */}
-        <section id="skills" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+        <section id="skills" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
           <SectionHeader num="03" label="Skills" title="Tools & Technologies" accentClass="text-[#D97706]" />
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -725,12 +756,12 @@ export default function App() {
               return (
                 <div
                   key={group.id}
-                  className={`border border-[#C8C4B9] border-t-4 bg-[#EAE6DC] p-6 ${accent.top} ${
+                  className={`border border-[var(--color-grid)] border-t-4 bg-[var(--bg-paper)] p-6 ${accent.top} ${
                     idx === skillGroups.length - 1 ? 'md:col-span-2' : ''
                   }`}
                 >
-                  <div className="mb-4 flex items-center justify-between border-b border-[#C8C4B9] pb-3">
-                    <h3 className="font-display text-lg font-extrabold text-[#111111] sm:text-xl">
+                  <div className="mb-4 flex items-center justify-between border-b border-[var(--color-grid)] pb-3">
+                    <h3 className="font-display text-lg font-extrabold text-[var(--color-ink)] sm:text-xl">
                       {group.title}
                     </h3>
                     <span className={`border px-2 py-0.5 font-mono-tech text-[11px] font-medium ${accent.badge}`}>
@@ -742,13 +773,14 @@ export default function App() {
                     {group.skills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="inline-flex items-center gap-2 border border-[#C8C4B9] bg-[#E2DDD1]/45 px-3 py-1.5 text-xs font-medium text-[#111111] sm:text-sm"
+                        className="inline-flex items-center gap-2 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink)] sm:text-sm"
                       >
                         {skill.icon && (
                           <img
                             src={skill.icon}
                             alt=""
                             aria-hidden="true"
+                            data-invert={skill.invert ? 'true' : undefined}
                             className={`h-4 w-4 object-contain ${skill.rounded ? 'rounded-sm' : ''}`}
                           />
                         )}
@@ -763,10 +795,10 @@ export default function App() {
         </section>
 
         {/* EXPERIENCE SECTION */}
-        <section id="experience" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+        <section id="experience" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
           <SectionHeader num="04" label="Experience" title="Work & Leadership" accentClass="text-[#7C3AED]" />
 
-          <div className="divide-y divide-[#C8C4B9] border-y border-[#C8C4B9]">
+          <div className="divide-y divide-[var(--color-grid)] border-y border-[var(--color-grid)]">
             {experience.map((item, idx) => {
               const colorClass = EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length]
               return (
@@ -778,17 +810,17 @@ export default function App() {
                     <div className={`font-mono-tech text-xs font-semibold uppercase tracking-wider ${colorClass}`}>
                       {item.period}
                     </div>
-                    <div className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-[#66645F]">
+                    <div className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)]">
                       {item.type}
                     </div>
                   </div>
 
                   <div className="md:col-span-8">
-                    <h3 className="font-display text-xl font-extrabold text-[#111111] sm:text-2xl">
-                      {item.role} <span className="font-normal text-[#66645F]">· {item.company}</span>
+                    <h3 className="font-display text-xl font-extrabold text-[var(--color-ink)] sm:text-2xl">
+                      {item.role} <span className="font-normal text-[var(--color-secondary)]">· {item.company}</span>
                     </h3>
 
-                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#66645F] sm:text-base">
+                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--color-secondary)] sm:text-base">
                       {item.bullets.map((bullet) => (
                         <li key={bullet} className="flex gap-3">
                           <span aria-hidden="true" className={`mt-0.5 font-mono-tech text-xs ${colorClass}`}>
@@ -803,7 +835,7 @@ export default function App() {
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-[#C8C4B9] bg-[#E2DDD1]/40 px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]"
+                          className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--color-ink)]"
                         >
                           {tag}
                         </span>
@@ -817,25 +849,25 @@ export default function App() {
         </section>
 
         {/* CONTACT SECTION */}
-        <section id="contact" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-28">
+        <section id="contact" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-28">
           <SectionHeader num="05" label="Contact" title="Let’s Talk" accentClass="text-[#E11D48]" />
 
-          <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/45 p-8 sm:p-12">
+          <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-8 sm:p-12">
             <CornerCrosshairs />
             <p className="font-mono-tech text-xs uppercase tracking-widest text-[#E11D48]">
               Have a project or role in mind?
             </p>
-            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-5xl">
+            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-5xl">
               Let’s build something <span className="text-[#0D9488]">useful.</span>
             </h3>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#66645F] sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--color-secondary)] sm:text-lg">
               Whether it’s a product, a collaboration, or a team role, I’m always happy to chat.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${EMAIL}`}
-                className="inline-flex items-center gap-2 bg-[#E11D48] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#111111]"
+                className="inline-flex items-center gap-2 bg-[#E11D48] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
               >
                 <span>Send an Email</span>
                 <span aria-hidden="true">↗</span>
@@ -843,7 +875,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex items-center gap-2 border border-[#111111] bg-[#EAE6DC] px-5 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:text-[#0D9488]"
+                className="inline-flex items-center gap-2 border border-[var(--color-ink)] bg-[var(--bg-paper)] px-5 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-ink)] transition-colors hover:border-[#0D9488] hover:text-[#0D9488]"
               >
                 <span>{copied ? 'Email Copied ✓' : `Copy ${EMAIL}`}</span>
               </button>
@@ -856,8 +888,8 @@ export default function App() {
       </main>
 
       {/* Minimal Editorial Footer */}
-      <footer className="border-t border-[#C8C4B9] bg-[#EAE6DC]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] sm:flex-row sm:items-center sm:px-8">
+      <footer className="border-t border-[var(--color-grid)] bg-[var(--bg-paper)]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)] sm:flex-row sm:items-center sm:px-8">
           <div>
             © {new Date().getFullYear()} Aarya Balan · Chennai
           </div>
@@ -871,7 +903,7 @@ export default function App() {
             <a href="https://leetcode.com/u/_aarya_/" target="_blank" rel="noreferrer" className="hover:text-[#D97706]">
               LeetCode ↗
             </a>
-            <a href="#hero" className="text-[#111111] hover:text-[#355CFF]">
+            <a href="#hero" className="text-[var(--color-ink)] hover:text-[var(--color-accent)]">
               Top ↑
             </a>
           </div>

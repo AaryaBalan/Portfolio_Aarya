@@ -100,7 +100,7 @@ export default function ProjectGlobe({ onToggle, isOpen = false }) {
         onMouseLeave={() => { hoveredRef.current = false }}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close projects carousel' : 'Open projects carousel'}
-        className="group relative flex h-72 w-72 cursor-pointer items-center justify-center rounded-full border-2 border-[#161615] bg-[#EBE4D6] p-2 shadow-lg transition-transform duration-300 hover:scale-105 hover:border-[#C83E2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E2B] sm:h-80 sm:w-80"
+        className="group relative flex h-72 w-72 cursor-pointer items-center justify-center rounded-full border-2 border-[var(--color-ink)] bg-[var(--bg-paper-soft)] p-2 shadow-lg transition-transform duration-300 hover:scale-105 hover:border-[#C83E2B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C83E2B] sm:h-80 sm:w-80"
       >
         <div
           ref={mountRef}

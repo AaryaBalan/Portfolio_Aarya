@@ -3,10 +3,27 @@
 :root {
   --bg-paper: #eae6dc;
   --bg-paper-soft: #e2ddd1;
+  --bg-header: rgba(234, 230, 220, 0.9);
   --color-ink: #111111;
   --color-secondary: #66645f;
   --color-grid: #c8c4b9;
   --color-accent: #355cff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg-paper: #121211;
+  --bg-paper-soft: #1c1c1a;
+  --bg-header: rgba(18, 18, 17, 0.9);
+  --color-ink: #eae6dc;
+  --color-secondary: #a8a49c;
+  --color-grid: #2f2e2b;
+  --color-accent: #5b7cff;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] img[data-invert="true"] {
+  filter: invert(1);
 }
 
 html {
