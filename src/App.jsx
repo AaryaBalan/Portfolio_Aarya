@@ -1,157 +1,782 @@
 import { useEffect, useRef, useState } from 'react'
-import city from './assets/aarya-city.webp'
-import portrait from './assets/aarya-portrait.webp'
-import SkillsPage from './components/SkillsPage'
-import AboutProcess from './components/AboutProcess'
-import ExperiencePage from './components/ExperiencePage'
-import WalkingScene from './components/WalkingScene'
+import heroPortrait from './assets/aarya-bauhaus-cutout.webp'
+import stickerPortrait from './assets/aarya_sticker.png'
 import resume from './assets/Aarya_resume.pdf'
-import { projects } from './projects'
+import { projects } from './projects.js'
+import { skillGroups } from './skills.js'
+import { experience } from './experience.js'
 
-const nav = [['home', 'Home'], ['about', 'About'], ['projects', 'Projects'], ['skills', 'Skills'], ['experience', 'Experience']]
-const pageNames = { home: 'Home', about: 'About', projects: 'Projects', skills: 'Skills', experience: 'Experience', contact: 'Contact' }
-const readPage = () => {
-  const page = window.location.hash.replace(/^#\/?/, '') || 'home'
-  return Object.hasOwn(pageNames, page) ? page : 'not-found'
+const EMAIL = 'aaryabalan2006@gmail.com'
+
+const NAV_ITEMS = [
+  { id: 'hero', num: '00', label: 'Home', note: 'Introduction & overview', color: 'text-[#355CFF]' },
+  { id: 'projects', num: '01', label: 'Projects', note: `${projects.length} apps and websites built`, color: 'text-[#E85D3F]' },
+  { id: 'about', num: '02', label: 'About', note: 'Background & how I work', color: 'text-[#0D9488]' },
+  { id: 'skills', num: '03', label: 'Skills', note: 'Tools, languages & frameworks', color: 'text-[#D97706]' },
+  { id: 'experience', num: '04', label: 'Experience', note: 'Work, internships & leadership', color: 'text-[#7C3AED]' },
+  { id: 'contact', num: '05', label: 'Contact', note: 'Email & social links', color: 'text-[#E11D48]' },
+]
+
+const PROJECT_ACCENTS = [
+  { border: 'hover:border-[#E85D3F]', bar: 'bg-[#E85D3F]', num: 'text-[#E85D3F]' },
+  { border: 'hover:border-[#0D9488]', bar: 'bg-[#0D9488]', num: 'text-[#0D9488]' },
+  { border: 'hover:border-[#7C3AED]', bar: 'bg-[#7C3AED]', num: 'text-[#7C3AED]' },
+  { border: 'hover:border-[#16A34A]', bar: 'bg-[#16A34A]', num: 'text-[#16A34A]' },
+  { border: 'hover:border-[#E11D48]', bar: 'bg-[#E11D48]', num: 'text-[#E11D48]' },
+  { border: 'hover:border-[#D97706]', bar: 'bg-[#D97706]', num: 'text-[#D97706]' },
+  { border: 'hover:border-[#355CFF]', bar: 'bg-[#355CFF]', num: 'text-[#355CFF]' },
+]
+
+const SKILL_ACCENTS = [
+  { top: 'border-t-[#D97706]', badge: 'text-[#D97706] border-[#D97706]/30 bg-[#D97706]/10' },
+  { top: 'border-t-[#0D9488]', badge: 'text-[#0D9488] border-[#0D9488]/30 bg-[#0D9488]/10' },
+  { top: 'border-t-[#7C3AED]', badge: 'text-[#7C3AED] border-[#7C3AED]/30 bg-[#7C3AED]/10' },
+  { top: 'border-t-[#E11D48]', badge: 'text-[#E11D48] border-[#E11D48]/30 bg-[#E11D48]/10' },
+  { top: 'border-t-[#16A34A]', badge: 'text-[#16A34A] border-[#16A34A]/30 bg-[#16A34A]/10' },
+  { top: 'border-t-[#E85D3F]', badge: 'text-[#E85D3F] border-[#E85D3F]/30 bg-[#E85D3F]/10' },
+]
+
+const EXPERIENCE_ACCENTS = [
+  'text-[#E85D3F]',
+  'text-[#7C3AED]',
+  'text-[#0D9488]',
+  'text-[#355CFF]',
+  'text-[#D97706]',
+]
+
+const WORK_STEPS = [
+  {
+    title: 'Understand',
+    heading: 'Start with the right question.',
+    description:
+      'Who is this for, and what should it help them do? I turn those answers into a clear plan before writing any code.',
+    note: 'Good software starts with listening.',
+    labels: ['People', 'Problem', 'Clear plan'],
+    accent: 'text-[#E85D3F]',
+  },
+  {
+    title: 'Design',
+    heading: 'Make useful things feel simple.',
+    description:
+      'I map out the layout, organize the important information, and make sure everything works smoothly on both phones and laptops.',
+    note: 'Every detail should have a purpose.',
+    labels: ['Sketch', 'Structure', 'Simple UI'],
+    accent: 'text-[#0D9488]',
+  },
+  {
+    title: 'Build',
+    heading: 'Connect every piece.',
+    description:
+      'I bring the frontend, APIs, and database together. I care about writing clean code that is easy to read and improve.',
+    note: 'Small pieces. One complete product.',
+    labels: ['Frontend', 'API', 'Database'],
+    accent: 'text-[#7C3AED]',
+  },
+  {
+    title: 'Improve',
+    heading: 'Keep making it better.',
+    description:
+      'I test how things work, fix rough edges, and listen to feedback. Launching is just the start of learning what comes next.',
+    note: 'Stay curious. Keep improving.',
+    labels: ['Test', 'Listen', 'Refine'],
+    accent: 'text-[#D97706]',
+  },
+]
+
+function SectionHeader({ num, label, title, accentClass = 'text-[#355CFF]' }) {
+  return (
+    <div className="mb-10 flex flex-col gap-2 border-b border-[#C8C4B9] pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest text-[#66645F]">
+        <span className={`font-semibold ${accentClass}`}>({num})</span>
+        <span>/</span>
+        <span>{label}</span>
+      </div>
+      <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+        {title}
+      </h2>
+    </div>
+  )
 }
-const email = 'aaryabalan2006@gmail.com'
-const Arrow = () => <span aria-hidden="true">↗</span>
 
-function App() {
-  const [menu, setMenu] = useState(false)
-  const [active, setActive] = useState(readPage)
-  const [filter, setFilter] = useState('All projects')
-  const [motion, setMotion] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+function CornerCrosshairs() {
+  return (
+    <>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-2 -left-2 font-mono-tech text-xs text-[#E85D3F]">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -top-2 -right-2 font-mono-tech text-xs text-[#0D9488]">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono-tech text-xs text-[#7C3AED]">+</span>
+      <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono-tech text-xs text-[#D97706]">+</span>
+    </>
+  )
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('hero')
+  const [selectedStep, setSelectedStep] = useState(0)
   const [copied, setCopied] = useState(false)
-  const progress = useRef(null)
-  const artwork = useRef(null)
-  const timer = useRef(null)
+  const copyTimerRef = useRef(null)
+
+  useEffect(() => () => clearTimeout(copyTimerRef.current), [])
 
   useEffect(() => {
-    document.documentElement.dataset.motion = motion ? 'on' : 'off'
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          // Keep scroll visibility independent of React-managed hover classes.
-          entry.target.dataset.revealed = 'true'
-          observer.unobserve(entry.target)
+    const supportsScrollTargetGroup = typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto')
+
+    if (supportsScrollTargetGroup) {
+      const syncFromCss = () => {
+        const current = document.querySelector('.primary-nav a:target-current')
+        const href = current?.getAttribute('href')
+        if (href?.startsWith('#')) {
+          setActiveSection(href.slice(1))
         }
-      })
-    }, { threshold: 0.12 })
-    document.querySelectorAll('.reveal, main > section').forEach(el => observer.observe(el))
-    let frame
-    const scroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight
-        if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
-        if (artwork.current) artwork.current.style.transform = 'none'
-      })
+      }
+      syncFromCss()
+      document.addEventListener('scrollend', syncFromCss)
+      return () => document.removeEventListener('scrollend', syncFromCss)
     }
-    window.addEventListener('scroll', scroll, { passive: true })
-    scroll()
-    return () => { observer.disconnect(); window.removeEventListener('scroll', scroll); cancelAnimationFrame(frame) }
-  }, [motion, filter, active])
-  useEffect(() => () => clearTimeout(timer.current), [])
+
+    const sections = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id)
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    )
+    sections.forEach((sec) => observer.observe(sec))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
-    const changePage = () => {
-      setActive(readPage())
-      setMenu(false)
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
     }
-    window.addEventListener('hashchange', changePage)
-    return () => window.removeEventListener('hashchange', changePage)
-  }, [])
-  useEffect(() => {
-    document.title = `${pageNames[active] || 'Page not found'} | Aarya Balan — Full Stack Developer`
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    document.getElementById('main')?.focus({ preventScroll: true })
-  }, [active])
-  useEffect(() => {
-    const escape = event => { if (event.key === 'Escape') setMenu(false) }
-    window.addEventListener('keydown', escape)
-    return () => window.removeEventListener('keydown', escape)
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(email)
+      await navigator.clipboard.writeText(EMAIL)
       setCopied(true)
-      clearTimeout(timer.current)
-      timer.current = setTimeout(() => setCopied(false), 2500)
-    } catch { window.location.href = `mailto:${email}` }
+      clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2500)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
   }
-  const visibleProjects = projects.filter(p => filter === 'All projects' || (filter === 'Mobile apps' ? p.tags.includes('React Native') : !p.tags.includes('React Native')))
+
+  const jumpTo = (id) => {
+    setMenuOpen(false)
+    const target = document.getElementById(id)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' })
+      target.focus({ preventScroll: true })
+    }
+  }
+
+  const currentStep = WORK_STEPS[selectedStep]
 
   return (
-    <>
-      <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
-      <div className="reading-progress" ref={progress} />
-      <header className="navigation">
-        <a className="brand" href="#/home" aria-label="Aarya B home">a<span>★</span>b<span className="brand-dot">.</span></a>
-        <nav className={menu ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-          {nav.map(([id, label]) => <a key={id} href={`#/${id}`} aria-current={active === id ? 'page' : undefined} className={active === id ? 'active' : ''} onClick={() => setMenu(false)}>{label}</a>)}
-        </nav>
-        <a className="nav-contact" href="#/contact" aria-current={active === 'contact' ? 'page' : undefined}>Contact <Arrow /></a>
-        <button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
+    <div className="min-h-screen bg-[#EAE6DC] text-[#111111]">
+      <a className="skip-link" href="#hero">
+        Skip to content
+      </a>
+
+      {/* Fixed Editorial Top Bar */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#C8C4B9] bg-[#EAE6DC]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-8">
+          <a href="#hero" className="group flex items-center gap-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E85D3F] transition-transform group-hover:scale-125" aria-hidden="true" />
+            <div className="flex flex-col leading-none">
+              <span className="font-display text-base font-extrabold tracking-tight text-[#111111]">
+                AARYA BALAN
+              </span>
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#66645F]">
+                Full Stack Developer
+              </span>
+            </div>
+          </a>
+
+          <nav className="primary-nav hidden items-center gap-6 md:flex" aria-label="Main navigation">
+            {NAV_ITEMS.filter((item) => item.id !== 'hero').map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={activeSection === item.id ? 'true' : undefined}
+                className="border-b-2 border-transparent py-1 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] transition-colors hover:text-[#111111]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden border border-[#111111] px-3 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white sm:inline-flex"
+            >
+              Resume ↗
+            </a>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-label="Open navigation menu"
+              className="inline-flex items-center gap-2 border border-[#111111] bg-[#111111] px-3.5 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#EAE6DC] transition-colors hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-white"
+            >
+              <span>Index</span>
+              <span aria-hidden="true">☰</span>
+            </button>
+          </div>
+        </div>
       </header>
-      <main id="main" tabIndex={-1} key={active} className={`page page-${active}`}>
-        {active === 'home' && (
-        <section id="home" className="hero">
-          <div className="hero-art" ref={artwork}><img src={city} alt="Illustrated portrait of Aarya against an orange sunset and palm-lined city" fetchPriority="high" /></div>
-          <div className="hero-shade" />
-          <div className="hero-topline"><span>FULL STACK DEVELOPMENT & THOUGHTFUL DESIGN</span><span>EST. 2023 <i /> CHENNAI, INDIA</span></div>
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="live-dot" /> OPEN TO WORK AND COLLABORATIONS</div>
-            <h1><span>AARYA</span><span className="outline-name">BALAN<span className="period">.</span></span></h1>
-            <div className="role-line"><span className="line" /> FULL STACK DEVELOPER</div>
-            <p>I build websites and apps.<br />From your first idea to a working product.</p>
-            <div className="hero-actions"><a className="button primary" href="#/projects">VIEW PROJECTS <Arrow /></a><a className="resume-link" href={resume} target="_blank" rel="noreferrer">Get my résumé <span>↓</span></a></div>
+
+      {/* Full-Screen Dark Index Menu Overlay */}
+      {menuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site index"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#111111] px-6 py-8 text-[#EAE6DC] sm:px-12"
+        >
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between border-b border-white/15 pb-5">
+            <span className="font-mono-tech text-xs uppercase tracking-widest text-white/60">
+              Aarya Balan — Site Index
+            </span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="border border-white/25 px-3.5 py-1.5 font-mono-tech text-xs uppercase tracking-wider text-[#EAE6DC] transition-colors hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-white"
+            >
+              Close ✕
+            </button>
           </div>
-          <div className="character-label"><span className="crosshair">＋</span><div>HELLO, I’M<strong>AARYA B.</strong><span>DEVELOPER · BUILDER · PROBLEM SOLVER</span></div></div>
-          <div className="hero-bottom"><a href="#/about"><span className="scroll-icon">↓</span> MORE ABOUT ME</a><span className="hero-caption">WEBSITES. APPS. <b>BUILT WITH CARE.</b></span><span className="stars" aria-label="Five star ambition">★★★★★</span></div>
-        </section>
-        )}
-        {active === 'home' && <div className="ticker" aria-hidden="true"><div>{[0, 1].map(i => <span key={i}>BUILD DIFFERENT <b>✦</b> THINK BIGGER <b>✦</b> BUILD USEFUL THINGS <b>✦</b> STAY CURIOUS <b>✦</b> </span>)}</div></div>}
-        {active === 'home' && <WalkingScene motion={motion} />}
-        {active === 'about' && (
-        <section id="about" className="section about-section">
-          <div className="section-kicker reveal"><span>01 / ABOUT ME</span><span>DEVELOPER, TEAMMATE, AND CURIOUS LEARNER</span></div>
-          <div className="about-grid">
-            <div className="character-card reveal"><img src={portrait} alt="Illustrated portrait of Aarya Balan in a striped shirt, with his hand resting on his hair" /><span className="file-label">AARYA BALAN</span><div className="photo-caption"><span>A LITTLE ABOUT ME</span><strong>Built on curiosity.</strong></div></div>
-            <div className="about-copy reveal"><h1 className="page-title">I ENJOY BUILDING<br /><span className="gradient-text">USEFUL SOFTWARE.</span></h1><p>I’m Aarya, a full stack developer turning ambitious ideas into useful digital experiences. From the interface you touch to the systems you don’t see, I love connecting every piece.</p><p>My world is React, reliable APIs, thoughtful design, and the occasional late-night debugging session. I build, lead teams, and keep learning along the way.</p><div className="about-facts"><div><strong>Full stack</strong><span>FROM INTERFACE TO DATABASE</span></div><div><strong>Builder mindset</strong><span>FROM FIRST IDEA TO LAUNCH</span></div></div><div className="about-social-links"><a className="text-link" href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer">VIEW MY GITHUB <Arrow /></a><a className="about-linkedin" href="https://www.linkedin.com/in/aaryabalan/" target="_blank" rel="noopener noreferrer"><span className="linkedin-mark" aria-hidden="true">in</span>CONNECT ON LINKEDIN <Arrow /></a></div></div>
+
+          <nav className="mx-auto my-auto flex w-full max-w-5xl flex-col gap-3 py-6" aria-label="Full screen menu">
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => jumpTo(item.id)}
+                className="group flex flex-col justify-between border-b border-white/10 py-3 text-left transition-colors hover:border-white/40 sm:flex-row sm:items-baseline"
+              >
+                <div className="flex items-baseline gap-4 sm:gap-8">
+                  <span className={`font-mono-tech text-sm ${item.color}`}>({item.num})</span>
+                  <span className="font-display text-3xl font-extrabold uppercase tracking-tight transition-colors group-hover:text-[#EAE6DC] sm:text-5xl">
+                    {item.label}
+                  </span>
+                </div>
+                <span className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-white/50 sm:mt-0">
+                  {item.note}
+                </span>
+              </button>
+            ))}
+          </nav>
+
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 font-mono-tech text-xs uppercase tracking-wider text-white/60">
+            <div className="flex flex-wrap gap-6">
+              <a href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer" className="hover:text-[#E85D3F]">
+                GitHub ↗
+              </a>
+              <a href="https://www.linkedin.com/in/aaryabalan/" target="_blank" rel="noreferrer" className="hover:text-[#0D9488]">
+                LinkedIn ↗
+              </a>
+              <a href="https://leetcode.com/u/_aarya_/" target="_blank" rel="noreferrer" className="hover:text-[#D97706]">
+                LeetCode ↗
+              </a>
+              <a href={resume} target="_blank" rel="noreferrer" className="hover:text-[#7C3AED]">
+                Resume ↗
+              </a>
+            </div>
+            <span>{EMAIL}</span>
           </div>
-          <AboutProcess />
+        </div>
+      )}
+
+      <main className="mx-auto max-w-6xl px-4 pt-24 sm:px-8">
+        {/* HERO SECTION */}
+        <section id="hero" tabIndex={-1} className="pb-20 pt-6 outline-none sm:pb-28 sm:pt-10">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#C8C4B9] pb-3 font-mono-tech text-[11px] uppercase tracking-widest text-[#66645F]">
+            <div className="flex items-center gap-2">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+              <span>Chennai, India · Open to work</span>
+            </div>
+            <span className="text-[#7C3AED]">Technical Lead @ Asymmetric</span>
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="mb-3 font-mono-tech text-xs uppercase tracking-widest text-[#E85D3F]">
+                Hello, I’m Aarya Balan
+              </p>
+              <h1 className="font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-[#111111] sm:text-6xl lg:text-7xl">
+                Full Stack
+                <br />
+                <span className="text-[#355CFF]">Developer.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#111111]/85 sm:text-lg">
+                I build websites, mobile apps, and reliable backends. Right now, I’m leading technical projects at{' '}
+                <strong className="font-semibold text-[#111111]">Asymmetric</strong> and turning ideas into software that is simple and useful.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 bg-[#E85D3F] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#111111]"
+                >
+                  <span>See My Projects</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 border border-[#111111] px-6 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:bg-[#0D9488] hover:text-white"
+                >
+                  <span>Get in Touch</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2 py-3 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] underline underline-offset-4 transition-colors hover:text-[#7C3AED]"
+                >
+                  <span>Resume</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#C8C4B9] pt-6 sm:grid-cols-3">
+                <div>
+                  <div className="font-display text-2xl font-extrabold text-[#E85D3F]">7+</div>
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                    Shipped Projects
+                  </div>
+                </div>
+                <div>
+                  <div className="font-display text-2xl font-extrabold text-[#0D9488]">Top 30</div>
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                    Google AdMob Finalist
+                  </div>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <div className="font-display text-2xl font-extrabold text-[#7C3AED]">Since ’23</div>
+                  <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                    Building & Leading
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/60 p-4 sm:p-6">
+                <CornerCrosshairs />
+                <div className="bg-blueprint-grid relative overflow-hidden border border-[#C8C4B9] bg-[#EAE6DC]">
+                  <img
+                    src={heroPortrait}
+                    alt="Aarya Balan smiling in a striped shirt"
+                    fetchPriority="high"
+                    className="mx-auto aspect-[4/5] w-full object-cover object-top"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                  <span>Aarya Balan</span>
+                  <span className="text-[#0D9488]">Builder & Teammate</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
-        )}
-        {active === 'projects' && (
-        <section id="projects" className="section missions-section">
-          <div className="section-kicker reveal"><span>02 / SELECTED WORK</span><span>WEBSITES AND APPS I’VE BUILT</span></div>
-          <div className="section-heading reveal"><h1 className="page-title">MY WORK.<br /><span className="gradient-text">MY PROJECTS.</span></h1><p>A selection of apps and websites.<br />See what they do and explore the code.</p></div>
-          <div className="filters" aria-label="Filter projects">{['All projects', 'Mobile apps', 'Web platforms'].map(f => <button key={f} aria-pressed={filter === f} className={filter === f ? 'selected' : ''} onClick={() => setFilter(f)}>{f}<span>{f === 'All projects' ? '07' : f === 'Mobile apps' ? '02' : '05'}</span></button>)}</div>
-          <div className="project-grid">{visibleProjects.map(p => {
-            const index = projects.indexOf(p)
-            return <article className={`project-card reveal project-${index}`} key={p.title}>
-              <div className="project-art"><span className="mission-tag">PROJECT / 0{index + 1}</span><span className="project-symbol" aria-hidden="true">{['◉', '☼', 'Z', '〈/〉', '♡', '↗', '≈'][index]}</span><div className="project-art-title">{p.title}<span>{['WAKE UP. TOGETHER.', 'A LITTLE MORE PRESENT.', 'WHERE IDEAS COLLIDE.', 'BUILD BEYOND LIMITS.', 'A SPACE TO BE YOU.', 'MAKE ROOM FOR FOCUS.', 'EVERY FEELING MATTERS.'][index]}</span></div><span className="art-corner" aria-hidden="true">↗</span></div>
-              <div className="project-info"><span className="project-subtitle">{p.subtitle}</span><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.tags.slice(0, 4).map(t => <span key={t}>{t}</span>)}</div><div className="project-links"><a href={p.github} target="_blank" rel="noreferrer">SOURCE CODE <span>↗</span></a>{p.link !== '#' && <a href={p.link} target="_blank" rel="noreferrer">{index === 0 ? 'WATCH DEMO' : [1, 6].includes(index) ? 'PROJECT DETAILS' : 'LIVE PROJECT'} <Arrow /></a>}</div></div>
-            </article>
-          })}</div>
+
+        {/* PROJECTS SECTION */}
+        <section id="projects" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+          <SectionHeader num="01" label="Projects" title="Things I’ve Built" accentClass="text-[#E85D3F]" />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project, index) => {
+              const accent = PROJECT_ACCENTS[index % PROJECT_ACCENTS.length]
+              return (
+                <article
+                  key={project.title}
+                  className={`group relative flex flex-col justify-between overflow-hidden border border-[#C8C4B9] bg-[#EAE6DC] p-6 transition-colors sm:p-7 ${accent.border}`}
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 ${accent.bar}`} aria-hidden="true" />
+                  <div>
+                    <div className="mb-4 flex items-center justify-between gap-3 pt-1">
+                      <span className={`font-mono-tech text-xs font-bold ${accent.num}`}>
+                        0{index + 1}
+                      </span>
+                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
+                        {project.subtitle}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#66645F] sm:text-base">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-[#C8C4B9] bg-[#E2DDD1]/50 px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-[#C8C4B9] pt-4 font-mono-tech text-xs uppercase tracking-wider">
+                    {project.link && project.link !== '#' && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${accent.num} hover:underline`}
+                      >
+                        <span>Live Demo</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#66645F] transition-colors hover:text-[#111111]"
+                      >
+                        <span>GitHub</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </section>
-        )}
-        {active === 'skills' && (
-        <SkillsPage />
-        )}
-        {active === 'experience' && <ExperiencePage />}
-        {active === 'contact' && (
-        <section id="contact" className="section contact-section">
-          <div className="section-kicker reveal"><span>05 / CONTACT</span><span><span className="live-dot" /> OPEN TO OPPORTUNITIES</span></div>
-          <div className="contact-content reveal"><span className="contact-intro">HAVE A PROJECT OR ROLE IN MIND?</span><h1 className="page-title">LET’S BUILD<br /><span className="gradient-text">SOMETHING USEFUL.</span></h1><p>A product, a collaboration, or your next team member.<br />Every great thing starts with a conversation.</p><a className="button primary" href={`mailto:${email}`}>START A CONVERSATION <Arrow /></a><div className="email-row"><a href={`mailto:${email}`}>{email}</a><button onClick={copyEmail} aria-label="Copy email address">{copied ? 'Copied ✓' : 'Copy ↗'}</button><span className="sr-only" role="status">{copied ? 'Email copied to clipboard' : ''}</span></div></div>
+
+        {/* ABOUT & HOW I WORK SECTION */}
+        <section id="about" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+          <SectionHeader num="02" label="About" title="A Little About Me" accentClass="text-[#0D9488]" />
+
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/50 p-4">
+                <CornerCrosshairs />
+                <img
+                  src={stickerPortrait}
+                  alt="Illustrated portrait of Aarya Balan"
+                  className="mx-auto w-full max-w-xs object-contain"
+                />
+                <div className="mt-3 border-t border-[#C8C4B9] pt-3 font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
+                  Built on curiosity.
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <h3 className="font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-4xl">
+                I enjoy building useful software.
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[#111111]/85 sm:text-lg">
+                I’m Aarya, a full stack developer turning ideas into digital products people actually enjoy using. From the screens you tap to the servers running behind the scenes, I love connecting every piece.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-[#66645F] sm:text-lg">
+                Most days you’ll find me writing React, building clean APIs, mentoring teammates, and learning something new along the way.
+              </p>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="border border-[#C8C4B9] border-l-4 border-l-[#0D9488] bg-[#E2DDD1]/40 p-5">
+                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#0D9488]">
+                    Full Stack
+                  </div>
+                  <div className="mt-1 font-display text-lg font-bold text-[#111111]">
+                    From interface to database
+                  </div>
+                  <p className="mt-1 text-sm text-[#66645F]">
+                    Comfortable building both the visual UI and the backend logic.
+                  </p>
+                </div>
+                <div className="border border-[#C8C4B9] border-l-4 border-l-[#D97706] bg-[#E2DDD1]/40 p-5">
+                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#D97706]">
+                    Builder Mindset
+                  </div>
+                  <div className="mt-1 font-display text-lg font-bold text-[#111111]">
+                    From first idea to launch
+                  </div>
+                  <p className="mt-1 text-sm text-[#66645F]">
+                    I like taking rough ideas, working with teams, and shipping real apps.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-5 font-mono-tech text-xs uppercase tracking-wider">
+                <a
+                  href="https://github.com/AaryaBalan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#E85D3F] underline underline-offset-4 transition-colors hover:text-[#111111]"
+                >
+                  View GitHub ↗
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/aaryabalan/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#0D9488] underline underline-offset-4 transition-colors hover:text-[#111111]"
+                >
+                  Connect on LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive 4-Step Process */}
+          <div className="mt-16 border border-[#C8C4B9] bg-[#E2DDD1]/35 p-6 sm:p-8">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[#C8C4B9] pb-4">
+              <div>
+                <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D9488]">
+                  How I Work
+                </span>
+                <h3 className="mt-1 font-display text-2xl font-extrabold text-[#111111]">
+                  Curiosity, made practical.
+                </h3>
+              </div>
+              <span className="font-mono-tech text-xs uppercase tracking-wider text-[#66645F]">
+                Pick a step
+              </span>
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-12">
+              <div className="flex flex-col gap-2 lg:col-span-4">
+                {WORK_STEPS.map((item, idx) => {
+                  const isSelected = selectedStep === idx
+                  return (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => setSelectedStep(idx)}
+                      aria-pressed={isSelected}
+                      className={`flex items-center justify-between border px-4 py-3 text-left transition-colors ${
+                        isSelected
+                          ? 'border-[#111111] bg-[#111111] text-[#EAE6DC]'
+                          : 'border-[#C8C4B9] bg-[#EAE6DC] text-[#111111] hover:border-[#0D9488]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className={`font-mono-tech text-xs ${isSelected ? 'text-[#0D9488]' : item.accent}`}>
+                          0{idx + 1}
+                        </span>
+                        <span className="font-display text-base font-bold">{item.title}</span>
+                      </div>
+                      <span aria-hidden="true" className="font-mono-tech text-xs">
+                        →
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="border border-[#C8C4B9] bg-[#EAE6DC] p-6 lg:col-span-8" aria-live="polite">
+                <div className={`font-mono-tech text-xs uppercase tracking-widest ${currentStep.accent}`}>
+                  Step 0{selectedStep + 1} / {currentStep.title}
+                </div>
+                <h4 className="mt-2 font-display text-2xl font-extrabold text-[#111111]">
+                  {currentStep.heading}
+                </h4>
+                <p className="mt-3 text-sm leading-relaxed text-[#66645F] sm:text-base">
+                  {currentStep.description}
+                </p>
+
+                <div className="mt-6 grid grid-cols-3 gap-3">
+                  {currentStep.labels.map((label, i) => (
+                    <div key={label} className="border border-[#C8C4B9] bg-[#E2DDD1]/40 p-3">
+                      <div className={`font-mono-tech text-[10px] ${currentStep.accent}`}>0{i + 1}</div>
+                      <div className="mt-1 text-xs font-medium text-[#111111] sm:text-sm">{label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 font-mono-tech text-xs text-[#66645F]">
+                  ✦ {currentStep.note}
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
-        )}
-        {active === 'not-found' && <section className="section"><h1 className="page-title">Page not found</h1><p>This page does not exist.</p><a className="button primary" href="#/home">Back to home <Arrow /></a></section>}
+
+        {/* SKILLS SECTION */}
+        <section id="skills" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+          <SectionHeader num="03" label="Skills" title="Tools & Technologies" accentClass="text-[#D97706]" />
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {skillGroups.map((group, idx) => {
+              const accent = SKILL_ACCENTS[idx % SKILL_ACCENTS.length]
+              return (
+                <div
+                  key={group.id}
+                  className={`border border-[#C8C4B9] border-t-4 bg-[#EAE6DC] p-6 ${accent.top} ${
+                    idx === skillGroups.length - 1 ? 'md:col-span-2' : ''
+                  }`}
+                >
+                  <div className="mb-4 flex items-center justify-between border-b border-[#C8C4B9] pb-3">
+                    <h3 className="font-display text-lg font-extrabold text-[#111111] sm:text-xl">
+                      {group.title}
+                    </h3>
+                    <span className={`border px-2 py-0.5 font-mono-tech text-[11px] font-medium ${accent.badge}`}>
+                      {group.skills.length} items
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2.5">
+                    {group.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="inline-flex items-center gap-2 border border-[#C8C4B9] bg-[#E2DDD1]/45 px-3 py-1.5 text-xs font-medium text-[#111111] sm:text-sm"
+                      >
+                        {skill.icon && (
+                          <img
+                            src={skill.icon}
+                            alt=""
+                            aria-hidden="true"
+                            className={`h-4 w-4 object-contain ${skill.rounded ? 'rounded-sm' : ''}`}
+                          />
+                        )}
+                        <span>{skill.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* EXPERIENCE SECTION */}
+        <section id="experience" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
+          <SectionHeader num="04" label="Experience" title="Work & Leadership" accentClass="text-[#7C3AED]" />
+
+          <div className="divide-y divide-[#C8C4B9] border-y border-[#C8C4B9]">
+            {experience.map((item, idx) => {
+              const colorClass = EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length]
+              return (
+                <article
+                  key={`${item.role}-${item.company}`}
+                  className="grid gap-6 py-8 md:grid-cols-12"
+                >
+                  <div className="md:col-span-4">
+                    <div className={`font-mono-tech text-xs font-semibold uppercase tracking-wider ${colorClass}`}>
+                      {item.period}
+                    </div>
+                    <div className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-[#66645F]">
+                      {item.type}
+                    </div>
+                  </div>
+
+                  <div className="md:col-span-8">
+                    <h3 className="font-display text-xl font-extrabold text-[#111111] sm:text-2xl">
+                      {item.role} <span className="font-normal text-[#66645F]">· {item.company}</span>
+                    </h3>
+
+                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#66645F] sm:text-base">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-3">
+                          <span aria-hidden="true" className={`mt-0.5 font-mono-tech text-xs ${colorClass}`}>
+                            —
+                          </span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="border border-[#C8C4B9] bg-[#E2DDD1]/40 px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* CONTACT SECTION */}
+        <section id="contact" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-28">
+          <SectionHeader num="05" label="Contact" title="Let’s Talk" accentClass="text-[#E11D48]" />
+
+          <div className="relative border border-[#C8C4B9] bg-[#E2DDD1]/45 p-8 sm:p-12">
+            <CornerCrosshairs />
+            <p className="font-mono-tech text-xs uppercase tracking-widest text-[#E11D48]">
+              Have a project or role in mind?
+            </p>
+            <h3 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111111] sm:text-5xl">
+              Let’s build something <span className="text-[#0D9488]">useful.</span>
+            </h3>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#66645F] sm:text-lg">
+              Whether it’s a product, a collaboration, or a team role, I’m always happy to chat.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center gap-2 bg-[#E11D48] px-6 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#111111]"
+              >
+                <span>Send an Email</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex items-center gap-2 border border-[#111111] bg-[#EAE6DC] px-5 py-3.5 font-mono-tech text-xs uppercase tracking-wider text-[#111111] transition-colors hover:border-[#0D9488] hover:text-[#0D9488]"
+              >
+                <span>{copied ? 'Email Copied ✓' : `Copy ${EMAIL}`}</span>
+              </button>
+              <span className="sr-only" role="status">
+                {copied ? 'Email copied to clipboard' : ''}
+              </span>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer><a className="brand" href="#/home">a<span>★</span>b.</a><span>© {new Date().getFullYear()} AARYA BALAN. BUILT WITH INTENT.</span><div><a href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/aaryabalan/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://leetcode.com/u/_aarya_/" target="_blank" rel="noreferrer">LeetCode ↗</a></div><button className="motion-button" aria-pressed={!motion} onClick={() => setMotion(!motion)}>MOTION {motion ? 'ON ◉' : 'OFF ○'}</button></footer>
-    </>
+
+      {/* Minimal Editorial Footer */}
+      <footer className="border-t border-[#C8C4B9] bg-[#EAE6DC]">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 font-mono-tech text-xs uppercase tracking-wider text-[#66645F] sm:flex-row sm:items-center sm:px-8">
+          <div>
+            © {new Date().getFullYear()} Aarya Balan · Chennai
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <a href="https://github.com/AaryaBalan" target="_blank" rel="noreferrer" className="hover:text-[#E85D3F]">
+              GitHub ↗
+            </a>
+            <a href="https://www.linkedin.com/in/aaryabalan/" target="_blank" rel="noreferrer" className="hover:text-[#0D9488]">
+              LinkedIn ↗
+            </a>
+            <a href="https://leetcode.com/u/_aarya_/" target="_blank" rel="noreferrer" className="hover:text-[#D97706]">
+              LeetCode ↗
+            </a>
+            <a href="#hero" className="text-[#111111] hover:text-[#355CFF]">
+              Top ↑
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   )
 }
-export default App

@@ -1,3 +1,35 @@
+## Full-width layout update
+
+The site shell, navigation, main pages, and footer now span the browser width. The gray presentation frame and top presentation labels have been removed. Hero typography, portrait, and stickers scale with the viewport.
+
+Home includes all three original supplied photos (outdoor headshot, striped-shirt portrait, and event photo). About includes the city illustration, striped-shirt illustration, and original character sticker. The Bauhaus cutout remains in the hero and About profile. Large original photos are served as optimized WebP files, with galleries loaded lazily.
+
+# Current design: Bauhaus developer portfolio
+
+The October redesign follows the supplied reference: oversized condensed developer heading, two introductory text columns, an asymmetric rounded grid panel, black-and-white portrait, and functional colored skill stickers. Separate Home, About, Projects, Skills, Experience, and Contact pages are retained.
+
+## Colors and themes
+
+Shared solid accents: teal `#76cec5`, yellow `#ffdb22`, orange `#f58a16`, pink `#ec628c`, lime `#b6e475`. Dark mode uses near-black and warm white; light mode reverses the main surfaces and text. Theme choice is saved under `aarya-theme` in localStorage with safe fallback when storage is unavailable. An early HTML script restores the saved theme before React loads.
+
+The previous GTA hero and walking section are no longer mounted, so Three.js is not included in the portfolio's production JavaScript. Their source files remain available.
+
+## Portrait asset
+
+- Tool: built-in imagegen, using the user's striped-shirt photo as the reference.
+- Final PNG: `src/assets/aarya-bauhaus-cutout.png`.
+- Optimized asset used on Home and About: `src/assets/aarya-bauhaus-cutout.webp`.
+- Initial prompt: Edit the supplied portrait into natural high-contrast black-and-white photography; preserve identity, face, hand-on-hair pose, striped shirt and proportions; remove background to transparent alpha; retain entire hair and elbow; no text, borders, shadows, or extra objects.
+- Correction prompt: Remove the entire gray-black background to actual transparent alpha; keep the photographed man and black-and-white appearance unchanged; no replacement fill or shadow.
+
+## Checks
+
+Production build, ESLint, and existing tests pass. The cutout alpha was checked and the image visually inspected. No connected browser is available, so exact reference matching and live theme/interaction rendering remain unverified.
+
+---
+
+# Previous design notes
+
 # Portfolio redesign
 
 GTA-inspired illustrated visuals, preserving the original near-black, orange, pink, and purple palette. Plain professional wording, solid readable headings, and larger body text. Home, About, Projects, Skills, Experience, and Contact render as separate pages at `#/home`, `#/about`, `#/projects`, `#/skills`, `#/experience`, and `#/contact`. Hash routing supports direct links, refresh, and browser history on static hosting without server rewrite rules.

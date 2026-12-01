@@ -2,64 +2,71 @@ export const projects = [
   {
     title: 'WakeBuddy',
     subtitle: 'Google AdMob Hackathon Top 30 Finalist',
-    description: 'A social alarm experience where you never wake up alone. Pair with a friend, hit "I\'m Awake", and trigger an instant call. Features shared streaks, leaderboards, and wake-up analytics.',
+    description:
+      'A social alarm app where you never wake up alone. Pair with a friend, tap "I\'m Awake" to start an instant call, and track shared streaks and leaderboards.',
     tags: ['Social App', 'Real-time', 'Alarm App', 'UI/UX', 'React Native', 'Convex', 'AdMob Integration'],
     color: 'from-orange-500 to-pink-500',
     link: 'https://www.youtube.com/watch?v=pam_hI4dpRw',
-    github: 'https://github.com/AaryaBalan/WakeupBuddy'
+    github: 'https://github.com/AaryaBalan/WakeupBuddy',
   },
   {
     title: 'Dayable',
     subtitle: 'Minimal Daily Social Media',
-    description: 'A calm, minimal space focused on your day, not your status. Share simple daily moments, track how your day went, and connect with friends through honest check-ins without endless scrolling.',
+    description:
+      'A calm, simple app focused on your day instead of endless feeds. Share daily moments, track how your day went, and check in with friends.',
     tags: ['Social Media', 'Wellness', 'UI/UX', 'React Native', 'WebSockets'],
     color: 'from-cyan-500 to-blue-500',
     link: 'https://www.linkedin.com/in/aaryabalan/details/projects/',
-    github: 'https://github.com/AaryaBalan/Dayable'
+    github: 'https://github.com/AaryaBalan/Dayable',
   },
   {
     title: 'Zorphix',
     subtitle: 'Department Symposium Platform',
-    description: 'The official event website for our college department symposium. A website where students can register, check event schedules, and explore activities.',
+    description:
+      'The official website for our college department symposium. Students can register, check event schedules, and explore activities in one place.',
     tags: ['Event Website', 'College Symposium', 'Interactive', 'Event Registration', 'Team Formation'],
     color: 'from-purple-500 to-violet-500',
     link: 'https://www.zorphix.com/',
-    github: 'https://github.com/ANAND060218/zorphix-2026'
+    github: 'https://github.com/ANAND060218/zorphix-2026',
   },
   {
     title: 'Hacksymmetric',
     subtitle: 'Hackathon Registration Hub',
-    description: 'The official registration and information portal for the Asymmetric Club hackathon. Built to handle team formations, live event updates, and provide a seamless onboarding experience for hackers.',
+    description:
+      'The registration and info site for the Asymmetric Club hackathon. Built for team sign-ups, live updates, and smooth onboarding for participants.',
     tags: ['Hackathon', 'Registration Portal', 'College Club', 'Technical Event'],
     color: 'from-green-500 to-emerald-500',
     link: 'https://hacksymmetric.vercel.app/',
-    github: 'https://github.com/AaryaBalan/hacksymmetric'
+    github: 'https://github.com/AaryaBalan/hacksymmetric',
   },
   {
     title: 'LetItOut',
     subtitle: 'Empathetic Community Platform',
-    description: 'A community app where people can share their feelings and support each other. Helpful contributions are recognized with badges.',
+    description:
+      'A supportive community app where people can share their feelings, encourage each other, and earn badges for helpful replies.',
     tags: ['Mental Wellness', 'Community App', 'Peer Support', 'Motivational', 'Social Media', 'Expressive Writing'],
     color: 'from-pink-500 to-rose-500',
     link: '#',
-    github: 'https://github.com/AaryaBalan/LetItOut'
+    github: 'https://github.com/AaryaBalan/LetItOut',
   },
   {
     title: 'WorkFlow',
     subtitle: 'Productivity Platform',
-    description: 'WorkFlow is an all-in-one productivity platform designed to help users organize tasks, manage time efficiently, and improve daily workflow. With its intuitive interface and powerful productivity tools, users can create dedicated project rooms to collaborate, discuss ideas, and enhance teamwork seamlessly.',
+    description:
+      'An all-in-one productivity app to organize tasks, manage time, and collaborate in shared project rooms with notes and an AI helper.',
     tags: ['Productivity', 'Task Management', 'Time Management', 'Team work', 'Note sharing', 'AI Assistant'],
     color: 'from-yellow-400 to-orange-500',
     link: 'https://flow-work.vercel.app/',
-    github: 'https://github.com/AaryaBalan/Flow'
+    github: 'https://github.com/AaryaBalan/Flow',
   },
   {
     title: 'TrackMyVibe',
     subtitle: 'Expressive Mood Tracking Platform',
-    description: 'A daily journal for recording moods, adding notes, and looking back at past entries. It also brings back memories from the same day a year earlier.',
+    description:
+      'A daily journal for recording moods, adding notes, and looking back at past entries — including memories from the same day a year ago.',
     tags: ['React.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Mood Tracking', 'Journaling', 'AI Integration'],
     color: 'from-purple-400 to-pink-500',
     link: 'https://www.linkedin.com/in/aaryabalan/details/projects/',
-    github: 'https://github.com/AaryaBalan/Track_My_Vibe'
+    github: 'https://github.com/AaryaBalan/Track_My_Vibe',
   },
 ]

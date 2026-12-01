@@ -7,13 +7,13 @@ export const experience = [
     color: 'from-orange-500 to-pink-500',
     glowColor: 'rgba(249,115,22,0.5)',
     bullets: [
-      'Leading the technical development and architecture for the club\'s core digital platforms.',
-      'Mentoring developers, overseeing code reviews, and ensuring high-quality project delivery.',
-      'Architecting React.js applications with robust API integrations for scalable performance.',
-      'Led the technical team to develop and deploy the symposium\'s digital infrastructure. Engineered a gamified reverse-coding challenge platform to drive participant engagement and problem-solving.',
-      'Managed technical infrastructure and real-time support for a 48-hour hackathon, ensuring smooth event execution.'
+      'Lead technical development and planning for the club\'s main web platforms.',
+      'Mentor developers, review code, and help teams ship reliable projects.',
+      'Build React.js apps with clean APIs that handle real traffic.',
+      'Led the team behind the symposium website and a gamified reverse-coding challenge.',
+      'Managed live tech support and systems during a 48-hour hackathon.',
     ],
-    tags: ['Team Leadership', 'Project Management', 'Mentorship', 'System Architecture', 'React.js', 'Node.js']
+    tags: ['Team Leadership', 'Project Management', 'Mentorship', 'System Architecture', 'React.js', 'Node.js'],
   },
   {
     role: 'Full Stack Intern',
@@ -23,11 +23,11 @@ export const experience = [
     color: 'from-purple-500 to-cyan-500',
     glowColor: 'rgba(168,85,247,0.5)',
     bullets: [
-      'Developed and maintained production-grade React.js applications in a fast-paced, on-site environment.',
-      'Integrated complex APIs and collaborated with senior engineers to optimize frontend performance.',
-      'Engineered interactive UI components that significantly improved the end-user experience.'
+      'Built and maintained live React.js web apps in a fast-paced, on-site team.',
+      'Connected backend APIs and worked with senior engineers to make pages faster.',
+      'Created interactive UI components that made the product easier to use.',
     ],
-    tags: ['JavaScript', 'Python', 'React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Frontend Optimization', 'Agile']
+    tags: ['JavaScript', 'Python', 'React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Frontend Optimization', 'Agile'],
   },
   {
     role: 'Technical Team Member',
@@ -37,11 +37,11 @@ export const experience = [
     color: 'from-green-500 to-emerald-500',
     glowColor: 'rgba(34,197,94,0.5)',
     bullets: [
-      'Developed critical features for club platforms, focusing on responsive design and seamless UI/UX.',
-      'Collaborated closely with designers and developers to build tools that streamlined operations.',
-      'Built a strong foundation in modern web development workflows and API architecture.'
+      'Built core features for club websites with responsive layouts and clean UI.',
+      'Worked with designers and developers to create tools that saved the team time.',
+      'Built a strong base in modern web workflows, Git, and API integration.',
     ],
-    tags: ['UI/UX Design', 'JavaScript', 'Tailwind CSS', 'Git', 'Responsive Design']
+    tags: ['UI/UX Design', 'JavaScript', 'Tailwind CSS', 'Git', 'Responsive Design'],
   },
   {
     role: 'Event Organizer & Speaker',
@@ -51,11 +51,11 @@ export const experience = [
     color: 'from-blue-500 to-indigo-500',
     glowColor: 'rgba(59,130,246,0.5)',
     bullets: [
-      'Orchestrated operations for a premier technology symposium (TechFiesta 25), scaling attendance to over 3,000 participants while driving strategic sponsorship acquisition.',
-      'Delivered engaging keynotes to an expansive junior audience (Catapult 26), articulating strategic vision and fostering active community participation.',
-      'Acted as a core representative of the leadership board, navigating high-stakes logistical challenges through decisive action and cross-functional collaboration.'
+      'Helped run TechFiesta 25 for over 3,000 participants and brought in event sponsors.',
+      'Spoke to junior students at Catapult 26 to share ideas and encourage participation.',
+      'Worked with the leadership team to solve event logistics under tight deadlines.',
     ],
-    tags: ['Public Speaking', 'Event Management', 'Event Organization', 'Logistics', 'Sponsorships', 'Networking', 'Communication']
+    tags: ['Public Speaking', 'Event Management', 'Event Organization', 'Logistics', 'Sponsorships', 'Networking', 'Communication'],
   },
   {
     role: 'Co-Founder & Developer',
@@ -65,10 +65,10 @@ export const experience = [
     color: 'from-yellow-500 to-amber-500',
     glowColor: 'rgba(234,179,8,0.5)',
     bullets: [
-      'Co-founded a software startup dedicated to designing and developing affordable, high-quality web applications and websites tailored for students.',
-      'Spearheaded the engineering of scalable Software as a Service (SaaS) architectures, managing end-to-end frontend and backend operations.',
-      'Navigated the full startup lifecycle, gaining critical insights into product development, business strategy, and client relations before strategically concluding operations in 2024.'
+      'Co-founded a student-focused software startup building affordable websites and web apps.',
+      'Built both the frontend and backend for scalable web products.',
+      'Learned product planning, client communication, and running a small business before wrapping up in 2024.',
     ],
-    tags: ['Entrepreneurship', 'SaaS Development', 'Full Stack', 'Business Strategy', 'Web Apps']
+    tags: ['Entrepreneurship', 'SaaS Development', 'Full Stack', 'Business Strategy', 'Web Apps'],
   },
 ]
