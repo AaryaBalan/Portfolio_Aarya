@@ -45,6 +45,74 @@ const EXPERIENCE_ACCENTS = [
   'text-[#D97706]',
 ]
 
+const BG_TECH_ICONS = (() => {
+  const seen = new Set()
+  const unique = []
+  for (const group of skillGroups) {
+    for (const skill of group.skills) {
+      if (skill.icon && !seen.has(skill.icon)) {
+        seen.add(skill.icon)
+        unique.push(skill)
+      }
+    }
+  }
+  const placements = [
+    { top: '3%', left: '4%', size: 42, rotate: -14 },
+    { top: '5%', left: '54%', size: 36, rotate: 12 },
+    { top: '7%', left: '84%', size: 48, rotate: 18 },
+    { top: '10%', left: '26%', size: 34, rotate: 11 },
+    { top: '12%', left: '72%', size: 40, rotate: -16 },
+    { top: '14%', left: '46%', size: 36, rotate: -8 },
+    { top: '16%', left: '91%', size: 42, rotate: 14 },
+    { top: '18%', left: '14%', size: 44, rotate: 12 },
+    { top: '20%', left: '61%', size: 38, rotate: -10 },
+    { top: '22%', left: '88%', size: 40, rotate: -18 },
+    { top: '24%', left: '38%', size: 36, rotate: 16 },
+    { top: '27%', left: '68%', size: 46, rotate: 9 },
+    { top: '29%', left: '52%', size: 34, rotate: -19 },
+    { top: '31%', left: '6%', size: 38, rotate: 22 },
+    { top: '33%', left: '81%', size: 40, rotate: -13 },
+    { top: '36%', left: '34%', size: 42, rotate: -12 },
+    { top: '38%', left: '64%', size: 36, rotate: 15 },
+    { top: '40%', left: '89%', size: 44, rotate: 15 },
+    { top: '42%', left: '22%', size: 38, rotate: -9 },
+    { top: '45%', left: '16%', size: 40, rotate: -20 },
+    { top: '47%', left: '74%', size: 42, rotate: 11 },
+    { top: '49%', left: '58%', size: 36, rotate: 10 },
+    { top: '51%', left: '40%', size: 38, rotate: -15 },
+    { top: '53%', left: '92%', size: 46, rotate: -9 },
+    { top: '55%', left: '28%', size: 34, rotate: 17 },
+    { top: '57%', left: '69%', size: 40, rotate: -12 },
+    { top: '59%', left: '8%', size: 44, rotate: 14 },
+    { top: '61%', left: '53%', size: 36, rotate: 19 },
+    { top: '63%', left: '42%', size: 38, rotate: -16 },
+    { top: '65%', left: '86%', size: 42, rotate: -8 },
+    { top: '67%', left: '78%', size: 42, rotate: 19 },
+    { top: '69%', left: '29%', size: 36, rotate: 13 },
+    { top: '71%', left: '18%', size: 40, rotate: -11 },
+    { top: '73%', left: '36%', size: 34, rotate: -13 },
+    { top: '75%', left: '62%', size: 46, rotate: 8 },
+    { top: '77%', left: '7%', size: 40, rotate: 21 },
+    { top: '79%', left: '89%', size: 38, rotate: -22 },
+    { top: '81%', left: '48%', size: 36, rotate: -14 },
+    { top: '83%', left: '6%', size: 44, rotate: 16 },
+    { top: '85%', left: '73%', size: 40, rotate: 12 },
+    { top: '87%', left: '48%', size: 40, rotate: -7 },
+    { top: '89%', left: '66%', size: 34, rotate: 9 },
+    { top: '91%', left: '82%', size: 46, rotate: 13 },
+    { top: '92%', left: '12%', size: 38, rotate: -17 },
+    { top: '94%', left: '24%', size: 38, rotate: -15 },
+    { top: '95%', left: '58%', size: 42, rotate: 10 },
+    { top: '96%', left: '88%', size: 40, rotate: -11 },
+    { top: '97%', left: '39%', size: 36, rotate: 18 },
+  ]
+  return placements.map((pos, idx) => ({
+    ...unique[idx % unique.length],
+    id: `${unique[idx % unique.length].icon}-${idx}`,
+    ...pos,
+  }))
+})()
+
 const WORK_STEPS = [
   {
     title: 'Understand',
@@ -208,7 +276,30 @@ export default function App() {
   const currentStep = WORK_STEPS[selectedStep]
 
   return (
-    <div className="min-h-screen bg-[var(--bg-paper)] text-[var(--color-ink)] transition-colors duration-300">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--bg-paper)] text-[var(--color-ink)] transition-colors duration-300">
+      {/* Scattered Tech Icons Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        {BG_TECH_ICONS.map((item) => (
+          <img
+            key={item.id}
+            src={item.icon}
+            alt=""
+            data-invert={item.invert ? 'true' : undefined}
+            style={{
+              top: item.top,
+              left: item.left,
+              width: `${item.size + 14}px`,
+              height: `${item.size + 14}px`,
+              transform: `rotate(${item.rotate}deg)`,
+            }}
+            className={`absolute object-contain opacity-[0.34] ${item.rounded ? 'rounded-md' : ''}`}
+          />
+        ))}
+      </div>
+
       <a className="skip-link" href="#hero">
         Skip to content
       </a>
@@ -337,7 +428,7 @@ export default function App() {
         </div>
       )}
 
-      <main className="mx-auto max-w-6xl px-4 pt-24 sm:px-8">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-24 sm:px-8">
         {/* HERO SECTION */}
         <section id="hero" tabIndex={-1} className="pb-20 pt-6 outline-none sm:pb-28 sm:pt-10">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-grid)] pb-3 font-mono-tech text-[11px] uppercase tracking-widest text-[var(--color-secondary)]">
@@ -1007,7 +1098,7 @@ export default function App() {
       </main>
 
       {/* Minimal Editorial Footer */}
-      <footer className="border-t border-[var(--color-grid)] bg-[var(--bg-paper)]">
+      <footer className="relative z-10 border-t border-[var(--color-grid)] bg-[var(--bg-paper)]">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)] sm:flex-row sm:items-center sm:px-8">
           <div>
             © {new Date().getFullYear()} Aarya Balan · Chennai
