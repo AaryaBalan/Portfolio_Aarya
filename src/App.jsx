@@ -596,67 +596,108 @@ export default function App() {
           </div>
         </section>
 
-        {/* ABOUT & HOW I WORK SECTION */}
-        <section id="about" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
+        {/* ABOUT & HOW I WORK SECTION — SPACIOUS EDITORIAL DOSSIER */}
+        <section id="about" tabIndex={-1} className="border-t border-[var(--color-grid)] py-28 outline-none sm:py-36">
           <SectionHeader num="02" label="About" title="A Little About Me" accentClass="text-[#0D9488]" />
 
-          <div className="grid items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-4">
-                <CornerCrosshairs />
-                <img
-                  src={stickerPortrait}
-                  alt="Illustrated portrait of Aarya Balan"
-                  className="mx-auto w-full max-w-xs object-contain"
+          <div className="mt-14 grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            {/* Left: Layered Specimen Frame + Quick Dossier */}
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto max-w-sm">
+                {/* Offset colored shadow frame */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-[#0D9488] bg-[#0D9488]/10"
                 />
-                <div className="mt-3 border-t border-[var(--color-grid)] pt-3 font-mono-tech text-[11px] uppercase tracking-wider text-[#0D9488]">
-                  Built on curiosity.
+                <div className="relative border-2 border-[var(--color-ink)] bg-[var(--bg-paper-soft)] p-6 sm:p-8">
+                  <CornerCrosshairs />
+                  <div className="mb-4 flex items-center justify-between border-b border-[var(--color-grid)] pb-3 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--color-secondary)]">
+                    <span>PROFILE // 02</span>
+                    <span className="text-[#0D9488]">● ACTIVE</span>
+                  </div>
+                  <img
+                    src={stickerPortrait}
+                    alt="Illustrated portrait of Aarya Balan"
+                    className="mx-auto w-full max-w-[260px] object-contain py-2"
+                  />
+                  <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--color-grid)] pt-4 font-mono-tech text-[11px]">
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">Base</span>
+                      <span className="font-semibold text-[var(--color-ink)]">Chennai, IN</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">Focus</span>
+                      <span className="font-semibold text-[#0D9488]">Built on curiosity</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-8">
-              <h3 className="font-display text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
-                I enjoy building useful software.
-              </h3>
-              <p className="mt-4 text-base leading-relaxed opacity-85 sm:text-lg">
-                I’m Aarya, a full stack developer turning ideas into digital products people actually enjoy using. From the screens you tap to the servers running behind the scenes, I love connecting every piece.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-[var(--color-secondary)] sm:text-lg">
-                Most days you’ll find me writing React, building clean APIs, mentoring teammates, and learning something new along the way.
-              </p>
+            {/* Right: Spacious Story + 3-Pillar Cards */}
+            <div className="lg:col-span-7">
+              <div className="border-l-4 border-[#0D9488] pl-6">
+                <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D9488]">
+                  Developer, teammate &amp; curious learner
+                </span>
+                <h3 className="mt-2 font-display text-3xl font-extrabold leading-tight tracking-tight text-[var(--color-ink)] sm:text-5xl">
+                  I enjoy building useful software.
+                </h3>
+              </div>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="border border-[var(--color-grid)] border-l-4 border-l-[#0D9488] bg-[var(--bg-paper-soft)] p-5">
-                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#0D9488]">
-                    Full Stack
+              <div className="mt-8 space-y-5 text-base leading-loose opacity-90 sm:text-lg">
+                <p>
+                  I’m Aarya, a full stack developer turning ideas into digital products people actually enjoy using. From the screens you tap to the servers running behind the scenes, I love connecting every piece.
+                </p>
+                <p className="text-[var(--color-secondary)]">
+                  Most days you’ll find me writing React, building clean APIs, mentoring teammates, and learning something new along the way.
+                </p>
+              </div>
+
+              <div className="mt-10 grid gap-5 sm:grid-cols-3">
+                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#0D9488] bg-[var(--bg-paper-soft)] p-5">
+                  <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
+                    01 / Full Stack
                   </div>
-                  <div className="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
-                    From interface to database
+                  <div className="mt-2 font-display text-base font-bold text-[var(--color-ink)]">
+                    UI to database
                   </div>
-                  <p className="mt-1 text-sm text-[var(--color-secondary)]">
-                    Comfortable building both the visual UI and the backend logic.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-secondary)]">
+                    Building both the visual interface and backend logic.
                   </p>
                 </div>
-                <div className="border border-[var(--color-grid)] border-l-4 border-l-[#D97706] bg-[var(--bg-paper-soft)] p-5">
-                  <div className="font-mono-tech text-xs uppercase tracking-wider text-[#D97706]">
-                    Builder Mindset
+
+                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#D97706] bg-[var(--bg-paper-soft)] p-5">
+                  <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#D97706]">
+                    02 / Builder
                   </div>
-                  <div className="mt-1 font-display text-lg font-bold text-[var(--color-ink)]">
-                    From first idea to launch
+                  <div className="mt-2 font-display text-base font-bold text-[var(--color-ink)]">
+                    Idea to launch
                   </div>
-                  <p className="mt-1 text-sm text-[var(--color-secondary)]">
-                    I like taking rough ideas, working with teams, and shipping real apps.
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-secondary)]">
+                    Taking rough ideas and shipping real, working apps.
+                  </p>
+                </div>
+
+                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#7C3AED] bg-[var(--bg-paper-soft)] p-5">
+                  <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#7C3AED]">
+                    03 / Team Lead
+                  </div>
+                  <div className="mt-2 font-display text-base font-bold text-[var(--color-ink)]">
+                    Grow together
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-secondary)]">
+                    Mentoring developers and reviewing code at Asymmetric.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-5 font-mono-tech text-xs uppercase tracking-wider">
+              <div className="mt-8 flex flex-wrap gap-6 font-mono-tech text-xs uppercase tracking-wider">
                 <a
                   href="https://github.com/AaryaBalan"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#E85D3F] underline underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
+                  className="inline-flex items-center gap-1.5 border-b border-[#E85D3F] pb-1 font-semibold text-[#E85D3F] transition-colors hover:text-[var(--color-ink)]"
                 >
                   View GitHub ↗
                 </a>
@@ -664,7 +705,7 @@ export default function App() {
                   href="https://www.linkedin.com/in/aaryabalan/"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#0D9488] underline underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
+                  className="inline-flex items-center gap-1.5 border-b border-[#0D9488] pb-1 font-semibold text-[#0D9488] transition-colors hover:text-[var(--color-ink)]"
                 >
                   Connect on LinkedIn ↗
                 </a>
@@ -672,74 +713,88 @@ export default function App() {
             </div>
           </div>
 
-          {/* Interactive 4-Step Process */}
-          <div className="mt-16 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-grid)] pb-4">
+          {/* Spacious Connected 4-Step Pipeline */}
+          <div className="mt-24 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-6 sm:p-10">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-grid)] pb-5">
               <div>
                 <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D9488]">
                   How I Work
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-extrabold text-[var(--color-ink)]">
+                <h3 className="mt-2 font-display text-2xl font-extrabold text-[var(--color-ink)] sm:text-3xl">
                   Curiosity, made practical.
                 </h3>
               </div>
               <span className="font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)]">
-                Pick a step
+                Step 0{selectedStep + 1} of 0{WORK_STEPS.length}
               </span>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-12">
-              <div className="flex flex-col gap-2 lg:col-span-4">
-                {WORK_STEPS.map((item, idx) => {
-                  const isSelected = selectedStep === idx
-                  return (
-                    <button
-                      key={item.title}
-                      type="button"
-                      onClick={() => setSelectedStep(idx)}
-                      aria-pressed={isSelected}
-                      className={`flex items-center justify-between border px-4 py-3 text-left transition-colors ${
-                        isSelected
-                          ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--bg-paper)]'
-                          : 'border-[var(--color-grid)] bg-[var(--bg-paper)] text-[var(--color-ink)] hover:border-[#0D9488]'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className={`font-mono-tech text-xs ${isSelected ? 'text-[#0D9488]' : item.accent}`}>
-                          0{idx + 1}
-                        </span>
-                        <span className="font-display text-base font-bold">{item.title}</span>
-                      </div>
-                      <span aria-hidden="true" className="font-mono-tech text-xs">
-                        →
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+            {/* Horizontal Connected Step Selector */}
+            <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              {WORK_STEPS.map((item, idx) => {
+                const isSelected = selectedStep === idx
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setSelectedStep(idx)}
+                    aria-pressed={isSelected}
+                    className={`group flex flex-col items-start border p-4 text-left transition-all ${
+                      isSelected
+                        ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--bg-paper)] shadow-md'
+                        : 'border-[var(--color-grid)] bg-[var(--bg-paper)] text-[var(--color-ink)] hover:border-[#0D9488]'
+                    }`}
+                  >
+                    <span className={`font-mono-tech text-xs font-bold ${isSelected ? 'text-[#0D9488]' : item.accent}`}>
+                      0{idx + 1}
+                    </span>
+                    <span className="mt-1 font-display text-base font-extrabold">{item.title}</span>
+                  </button>
+                )
+              })}
+            </div>
 
-              <div className="border border-[var(--color-grid)] bg-[var(--bg-paper)] p-6 lg:col-span-8" aria-live="polite">
-                <div className={`font-mono-tech text-xs uppercase tracking-widest ${currentStep.accent}`}>
+            {/* Spacious Detail Stage with Watermark */}
+            <div
+              className="relative overflow-hidden border border-[var(--color-grid)] bg-[var(--bg-paper)] p-7 sm:p-10"
+              aria-live="polite"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-3 -bottom-6 font-display text-[7rem] font-extrabold leading-none text-[var(--color-grid)] opacity-35 sm:text-[9rem]"
+              >
+                0{selectedStep + 1}
+              </span>
+
+              <div className="relative z-10 max-w-2xl">
+                <div className={`font-mono-tech text-xs font-bold uppercase tracking-widest ${currentStep.accent}`}>
                   Step 0{selectedStep + 1} / {currentStep.title}
                 </div>
-                <h4 className="mt-2 font-display text-2xl font-extrabold text-[var(--color-ink)]">
+                <h4 className="mt-3 font-display text-2xl font-extrabold text-[var(--color-ink)] sm:text-3xl">
                   {currentStep.heading}
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-secondary)] sm:text-base">
+                <p className="mt-4 text-sm leading-loose text-[var(--color-secondary)] sm:text-base">
                   {currentStep.description}
                 </p>
 
-                <div className="mt-6 grid grid-cols-3 gap-3">
+                <div className="mt-8 grid grid-cols-3 gap-4">
                   {currentStep.labels.map((label, i) => (
-                    <div key={label} className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-3">
-                      <div className={`font-mono-tech text-[10px] ${currentStep.accent}`}>0{i + 1}</div>
-                      <div className="mt-1 text-xs font-medium text-[var(--color-ink)] sm:text-sm">{label}</div>
+                    <div key={label} className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-3.5">
+                      <div className={`font-mono-tech text-[10px] font-bold ${currentStep.accent}`}>0{i + 1}</div>
+                      <div className="mt-1 text-xs font-semibold text-[var(--color-ink)] sm:text-sm">{label}</div>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-5 font-mono-tech text-xs text-[var(--color-secondary)]">
-                  ✦ {currentStep.note}
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-grid)] pt-4 font-mono-tech text-xs">
+                  <span className="text-[var(--color-secondary)]">✦ {currentStep.note}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStep((s) => (s + 1) % WORK_STEPS.length)}
+                    className={`font-bold uppercase tracking-wider ${currentStep.accent} hover:underline`}
+                  >
+                    Next Step →
+                  </button>
                 </div>
               </div>
             </div>
