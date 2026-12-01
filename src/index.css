@@ -7,7 +7,6 @@
   --color-secondary: #66645f;
   --color-grid: #c8c4b9;
   --color-accent: #355cff;
-  --color-surface-dark: #111111;
 }
 
 html {
@@ -56,6 +55,21 @@ body {
   background-size: 48px 48px;
 }
 
+@keyframes card-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-rise {
+  animation: card-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Native CSS scrollspy with aria-current fallback support in App.jsx */
 .primary-nav {
   scroll-target-group: auto;
@@ -86,6 +100,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-card-rise {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

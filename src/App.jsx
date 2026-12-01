@@ -5,6 +5,7 @@ import resume from './assets/Aarya_resume.pdf'
 import { projects } from './projects.js'
 import { skillGroups } from './skills.js'
 import { experience } from './experience.js'
+import ProjectGlobe from './components/ProjectGlobe.jsx'
 
 const EMAIL = 'aaryabalan2006@gmail.com'
 
@@ -18,13 +19,13 @@ const NAV_ITEMS = [
 ]
 
 const PROJECT_ACCENTS = [
-  { border: 'hover:border-[#E85D3F]', bar: 'bg-[#E85D3F]', num: 'text-[#E85D3F]' },
-  { border: 'hover:border-[#0D9488]', bar: 'bg-[#0D9488]', num: 'text-[#0D9488]' },
-  { border: 'hover:border-[#7C3AED]', bar: 'bg-[#7C3AED]', num: 'text-[#7C3AED]' },
-  { border: 'hover:border-[#16A34A]', bar: 'bg-[#16A34A]', num: 'text-[#16A34A]' },
-  { border: 'hover:border-[#E11D48]', bar: 'bg-[#E11D48]', num: 'text-[#E11D48]' },
-  { border: 'hover:border-[#D97706]', bar: 'bg-[#D97706]', num: 'text-[#D97706]' },
-  { border: 'hover:border-[#355CFF]', bar: 'bg-[#355CFF]', num: 'text-[#355CFF]' },
+  { border: 'border-[#E85D3F]', bar: 'bg-[#E85D3F]', text: 'text-[#E85D3F]' },
+  { border: 'border-[#0D9488]', bar: 'bg-[#0D9488]', text: 'text-[#0D9488]' },
+  { border: 'border-[#7C3AED]', bar: 'bg-[#7C3AED]', text: 'text-[#7C3AED]' },
+  { border: 'border-[#16A34A]', bar: 'bg-[#16A34A]', text: 'text-[#16A34A]' },
+  { border: 'border-[#E11D48]', bar: 'bg-[#E11D48]', text: 'text-[#E11D48]' },
+  { border: 'border-[#D97706]', bar: 'bg-[#D97706]', text: 'text-[#D97706]' },
+  { border: 'border-[#355CFF]', bar: 'bg-[#355CFF]', text: 'text-[#355CFF]' },
 ]
 
 const SKILL_ACCENTS = [
@@ -112,6 +113,8 @@ function CornerCrosshairs() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
+  const [globeOpen, setGlobeOpen] = useState(false)
+  const [projectIndex, setProjectIndex] = useState(0)
   const [selectedStep, setSelectedStep] = useState(0)
   const [copied, setCopied] = useState(false)
   const copyTimerRef = useRef(null)
@@ -176,6 +179,11 @@ export default function App() {
       target.focus({ preventScroll: true })
     }
   }
+
+  const prevIndex = (projectIndex - 1 + projects.length) % projects.length
+  const nextIndex = (projectIndex + 1) % projects.length
+  const prevProject = () => setProjectIndex(prevIndex)
+  const nextProject = () => setProjectIndex(nextIndex)
 
   const currentStep = WORK_STEPS[selectedStep]
 
@@ -392,76 +400,168 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
+        {/* PROJECTS SECTION — CARDS ON TOP WITH SIDE NAV & SIDE-CARD OPACITY, GLOBE BELOW */}
         <section id="projects" tabIndex={-1} className="border-t border-[#C8C4B9] py-20 outline-none sm:py-24">
           <SectionHeader num="01" label="Projects" title="Things I’ve Built" accentClass="text-[#E85D3F]" />
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {projects.map((project, index) => {
-              const accent = PROJECT_ACCENTS[index % PROJECT_ACCENTS.length]
-              return (
-                <article
-                  key={project.title}
-                  className={`group relative flex flex-col justify-between overflow-hidden border border-[#C8C4B9] bg-[#EAE6DC] p-6 transition-colors sm:p-7 ${accent.border}`}
-                >
-                  <div className={`absolute inset-x-0 top-0 h-1 ${accent.bar}`} aria-hidden="true" />
-                  <div>
-                    <div className="mb-4 flex items-center justify-between gap-3 pt-1">
-                      <span className={`font-mono-tech text-xs font-bold ${accent.num}`}>
-                        0{index + 1}
-                      </span>
-                      <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#66645F]">
-                        {project.subtitle}
-                      </span>
-                    </div>
+          <div className="flex flex-col items-center">
+            {globeOpen && (
+              <div className="animate-card-rise mb-8 w-full">
+                <div className="relative flex items-center justify-center gap-2 sm:gap-4">
+                  {/* Left Side Navigation Button */}
+                  <button
+                    type="button"
+                    onClick={prevProject}
+                    aria-label="Previous project"
+                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[#111111] bg-[#EAE6DC] text-base font-bold text-[#111111] shadow transition-colors hover:bg-[#111111] hover:text-[#EAE6DC]"
+                  >
+                    ←
+                  </button>
 
-                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
-                      {project.title}
-                    </h3>
+                  {/* Uniform-Dimension Sliding Card Carousel */}
+                  <div className="relative h-[410px] w-full max-w-5xl overflow-hidden">
+                    {projects.map((project, idx) => {
+                      const total = projects.length
+                      let offset = idx - projectIndex
+                      if (offset > Math.floor(total / 2)) offset -= total
+                      if (offset < -Math.floor(total / 2)) offset += total
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#66645F] sm:text-base">
-                      {project.description}
-                    </p>
+                      const isCenter = offset === 0
+                      const isSide = Math.abs(offset) === 1
+                      const accent = PROJECT_ACCENTS[idx % PROJECT_ACCENTS.length]
 
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="border border-[#C8C4B9] bg-[#E2DDD1]/50 px-2.5 py-1 font-mono-tech text-[11px] text-[#111111]"
+                      const translatePercent = offset * 106
+                      const scale = isCenter ? 1 : isSide ? 0.92 : 0.82
+                      const opacity = isCenter ? 1 : isSide ? 0.35 : 0
+                      const zIndex = isCenter ? 20 : isSide ? 10 : 0
+
+                      return (
+                        <article
+                          key={project.title}
+                          onClick={() => {
+                            if (offset === -1) prevProject()
+                            if (offset === 1) nextProject()
+                          }}
+                          aria-hidden={!isCenter && !isSide}
+                          style={{
+                            transform: `translate(-50%, -50%) translateX(${translatePercent}%) scale(${scale})`,
+                            opacity,
+                            zIndex,
+                          }}
+                          className={`absolute top-1/2 left-1/2 flex h-[390px] w-[280px] flex-col justify-between border-2 bg-[#EAE6DC] p-5 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[390px] sm:p-6 ${
+                            isCenter
+                              ? `${accent.border} cursor-default`
+                              : isSide
+                                ? 'cursor-pointer border-[#C8C4B9] hover:opacity-65'
+                                : 'pointer-events-none border-[#C8C4B9]'
+                          }`}
                         >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                          <div className={`absolute inset-x-0 top-0 h-1.5 ${accent.bar}`} aria-hidden="true" />
+
+                          <div>
+                            <div className="mb-3 flex items-center justify-between gap-2 pt-1">
+                              <span className={`font-mono-tech text-[11px] font-bold uppercase ${accent.text}`}>
+                                0{idx + 1} / 0{total}
+                              </span>
+                              {isCenter ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    setGlobeOpen(false)
+                                  }}
+                                  className="border border-[#C8C4B9] bg-[#E2DDD1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                                >
+                                  Close ✕
+                                </button>
+                              ) : (
+                                <span className="truncate text-[10px] uppercase tracking-wider text-[#66645F]">
+                                  {project.subtitle}
+                                </span>
+                              )}
+                            </div>
+
+                            <h3 className="font-display text-2xl font-extrabold text-[#111111]">
+                              {project.title}
+                            </h3>
+                            <div className="mt-0.5 truncate font-mono-tech text-[11px] text-[#66645F]">
+                              {project.subtitle}
+                            </div>
+
+                            <p className="mt-3 line-clamp-4 text-xs leading-relaxed text-[#66645F] sm:text-sm">
+                              {project.description}
+                            </p>
+
+                            <div className="mt-4 flex flex-wrap gap-1.5">
+                              {project.tags.slice(0, 4).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="border border-[#C8C4B9] bg-[#E2DDD1]/60 px-2 py-0.5 font-mono-tech text-[10px] text-[#111111]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-4 border-t border-[#C8C4B9] pt-3 text-xs uppercase tracking-wider">
+                            {project.link && project.link !== '#' && (
+                              <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noreferrer"
+                                tabIndex={isCenter ? 0 : -1}
+                                onClick={(e) => e.stopPropagation()}
+                                className={`font-bold ${accent.text} hover:underline`}
+                              >
+                                Live Demo ↗
+                              </a>
+                            )}
+                            {project.github && (
+                              <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                tabIndex={isCenter ? 0 : -1}
+                                onClick={(e) => e.stopPropagation()}
+                                className="font-semibold text-[#111111] hover:underline"
+                              >
+                                GitHub ↗
+                              </a>
+                            )}
+                          </div>
+                        </article>
+                      )
+                    })}
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-[#C8C4B9] pt-4 font-mono-tech text-xs uppercase tracking-wider">
-                    {project.link && project.link !== '#' && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${accent.num} hover:underline`}
-                      >
-                        <span>Live Demo</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#66645F] transition-colors hover:text-[#111111]"
-                      >
-                        <span>GitHub</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
-                </article>
-              )
-            })}
+                  {/* Right Side Navigation Button */}
+                  <button
+                    type="button"
+                    onClick={nextProject}
+                    aria-label="Next project"
+                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[#111111] bg-[#E85D3F] text-base font-bold text-white shadow transition-colors hover:bg-[#111111]"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Globe stays visible below */}
+            <div className={`transition-all duration-500 ease-out ${globeOpen ? 'scale-90' : 'scale-100'}`}>
+              <ProjectGlobe
+                isOpen={globeOpen}
+                onToggle={() => {
+                  if (!globeOpen) {
+                    setProjectIndex(0)
+                    setGlobeOpen(true)
+                  } else {
+                    setGlobeOpen(false)
+                  }
+                }}
+              />
+            </div>
           </div>
         </section>
 
