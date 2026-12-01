@@ -412,9 +412,9 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-4 sm:p-6">
+              <div className="glass-card relative p-4 sm:p-6">
                 <CornerCrosshairs />
-                <div className="bg-blueprint-grid relative overflow-hidden border border-[var(--color-grid)] bg-[var(--bg-paper)]">
+                <div className="bg-blueprint-grid relative overflow-hidden rounded-xl border border-[var(--color-grid)] bg-[var(--bg-paper)]">
                   <img
                     src={heroPortrait}
                     alt="Aarya Balan smiling in a striped shirt"
@@ -444,7 +444,7 @@ export default function App() {
                     type="button"
                     onClick={prevProject}
                     aria-label="Previous project"
-                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--color-ink)] bg-[var(--bg-paper)] text-base font-bold text-[var(--color-ink)] shadow transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
+                    className="glass-card-strong z-30 flex h-11 w-11 shrink-0 items-center justify-center !rounded-full text-base font-bold text-[var(--color-ink)] transition-transform hover:scale-105 hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                   >
                     ←
                   </button>
@@ -479,12 +479,12 @@ export default function App() {
                             opacity,
                             zIndex,
                           }}
-                          className={`absolute top-1/2 left-1/2 flex h-[390px] w-[280px] flex-col justify-between border-2 bg-[var(--bg-paper)] p-5 shadow-lg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[390px] sm:p-6 ${
+                          className={`glass-card-strong absolute top-1/2 left-1/2 flex h-[390px] w-[280px] flex-col justify-between overflow-hidden p-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[390px] sm:p-6 ${
                             isCenter
-                              ? `${accent.border} cursor-default`
+                              ? `border-2 ${accent.border} cursor-default`
                               : isSide
-                                ? 'cursor-pointer border-[var(--color-grid)] hover:opacity-65'
-                                : 'pointer-events-none border-[var(--color-grid)]'
+                                ? 'cursor-pointer hover:opacity-65'
+                                : 'pointer-events-none'
                           }`}
                         >
                           <div className={`absolute inset-x-0 top-0 h-1.5 ${accent.bar}`} aria-hidden="true" />
@@ -571,7 +571,7 @@ export default function App() {
                     type="button"
                     onClick={nextProject}
                     aria-label="Next project"
-                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center border border-[var(--color-ink)] bg-[#E85D3F] text-base font-bold text-white shadow transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
+                    className="z-30 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-[#E85D3F] text-base font-bold text-white shadow-lg transition-transform hover:scale-105 hover:bg-[var(--color-ink)] hover:text-[var(--bg-paper)]"
                   >
                     →
                   </button>
@@ -607,9 +607,9 @@ export default function App() {
                 {/* Offset colored shadow frame */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 translate-x-3 translate-y-3 border-2 border-[#0D9488] bg-[#0D9488]/10"
+                  className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-[#0D9488] bg-[#0D9488]/10"
                 />
-                <div className="relative border-2 border-[var(--color-ink)] bg-[var(--bg-paper-soft)] p-6 sm:p-8">
+                <div className="glass-card relative p-6 sm:p-8">
                   <CornerCrosshairs />
                   <div className="mb-4 flex items-center justify-between border-b border-[var(--color-grid)] pb-3 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--color-secondary)]">
                     <span>PROFILE // 02</span>
@@ -655,7 +655,7 @@ export default function App() {
               </div>
 
               <div className="mt-10 grid gap-5 sm:grid-cols-3">
-                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#0D9488] bg-[var(--bg-paper-soft)] p-5">
+                <div className="glass-card border-t-4 border-t-[#0D9488] p-5">
                   <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#0D9488]">
                     01 / Full Stack
                   </div>
@@ -667,7 +667,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#D97706] bg-[var(--bg-paper-soft)] p-5">
+                <div className="glass-card border-t-4 border-t-[#D97706] p-5">
                   <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#D97706]">
                     02 / Builder
                   </div>
@@ -679,7 +679,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="border border-[var(--color-grid)] border-t-4 border-t-[#7C3AED] bg-[var(--bg-paper-soft)] p-5">
+                <div className="glass-card border-t-4 border-t-[#7C3AED] p-5">
                   <div className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#7C3AED]">
                     03 / Team Lead
                   </div>
@@ -714,7 +714,7 @@ export default function App() {
           </div>
 
           {/* Spacious Connected 4-Step Pipeline */}
-          <div className="mt-24 border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-6 sm:p-10">
+          <div className="glass-card mt-24 p-6 sm:p-10">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-grid)] pb-5">
               <div>
                 <span className="font-mono-tech text-xs uppercase tracking-widest text-[#0D9488]">
@@ -756,7 +756,7 @@ export default function App() {
 
             {/* Spacious Detail Stage with Watermark */}
             <div
-              className="relative overflow-hidden border border-[var(--color-grid)] bg-[var(--bg-paper)] p-7 sm:p-10"
+              className="glass-card-strong relative overflow-hidden p-7 sm:p-10"
               aria-live="polite"
             >
               <span
@@ -811,7 +811,7 @@ export default function App() {
               return (
                 <div
                   key={group.id}
-                  className={`border border-[var(--color-grid)] border-t-4 bg-[var(--bg-paper)] p-6 ${accent.top} ${
+                  className={`glass-card border-t-4 p-6 ${accent.top} ${
                     idx === skillGroups.length - 1 ? 'md:col-span-2' : ''
                   }`}
                 >
@@ -849,57 +849,121 @@ export default function App() {
           </div>
         </section>
 
-        {/* EXPERIENCE SECTION */}
-        <section id="experience" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-24">
+        {/* EXPERIENCE SECTION — ALTERNATING LEFT & RIGHT TIMELINE WITH OPPOSITE SKILLS */}
+        <section id="experience" tabIndex={-1} className="border-t border-[var(--color-grid)] py-24 outline-none sm:py-32">
           <SectionHeader num="04" label="Experience" title="Work & Leadership" accentClass="text-[#7C3AED]" />
 
-          <div className="divide-y divide-[var(--color-grid)] border-y border-[var(--color-grid)]">
-            {experience.map((item, idx) => {
-              const colorClass = EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length]
-              return (
-                <article
-                  key={`${item.role}-${item.company}`}
-                  className="grid gap-6 py-8 md:grid-cols-12"
-                >
-                  <div className="md:col-span-4">
-                    <div className={`font-mono-tech text-xs font-semibold uppercase tracking-wider ${colorClass}`}>
-                      {item.period}
-                    </div>
-                    <div className="mt-1 font-mono-tech text-xs uppercase tracking-wider text-[var(--color-secondary)]">
-                      {item.type}
-                    </div>
-                  </div>
+          <div className="relative mt-14">
+            {/* Center Vertical Spine (desktop) & Left Spine (mobile) */}
+            <div
+              aria-hidden="true"
+              className="absolute top-0 bottom-0 left-4 w-0.5 bg-[var(--color-grid)] md:left-1/2 md:-translate-x-1/2"
+            />
 
-                  <div className="md:col-span-8">
-                    <h3 className="font-display text-xl font-extrabold text-[var(--color-ink)] sm:text-2xl">
-                      {item.role} <span className="font-normal text-[var(--color-secondary)]">· {item.company}</span>
+            <div className="space-y-12 md:space-y-16">
+              {experience.map((item, idx) => {
+                const colorClass = EXPERIENCE_ACCENTS[idx % EXPERIENCE_ACCENTS.length]
+                const dotBgClass = [
+                  'bg-[#E85D3F]',
+                  'bg-[#7C3AED]',
+                  'bg-[#0D9488]',
+                  'bg-[#355CFF]',
+                  'bg-[#D97706]',
+                ][idx % 5]
+                const borderAccentClass = [
+                  'border-t-[#E85D3F]',
+                  'border-t-[#7C3AED]',
+                  'border-t-[#0D9488]',
+                  'border-t-[#355CFF]',
+                  'border-t-[#D97706]',
+                ][idx % 5]
+                const isEven = idx % 2 === 0
+
+                const roleCard = (
+                  <div className={`glass-card border-t-4 ${borderAccentClass} p-6`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className={`font-mono-tech text-xs font-bold uppercase tracking-wider ${colorClass}`}>
+                        {item.period}
+                      </span>
+                      <span className="border border-[var(--color-grid)] bg-[var(--bg-paper)] px-2 py-0.5 font-mono-tech text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">
+                        {item.type}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 font-display text-xl font-extrabold text-[var(--color-ink)] sm:text-2xl">
+                      {item.role}
+                      <span className="block text-sm font-normal text-[var(--color-secondary)] sm:mt-0.5">
+                        @ {item.company}
+                      </span>
                     </h3>
 
-                    <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--color-secondary)] sm:text-base">
+                    <ul className="mt-4 space-y-2 text-xs leading-relaxed text-[var(--color-secondary)] sm:text-sm">
                       {item.bullets.map((bullet) => (
-                        <li key={bullet} className="flex gap-3">
-                          <span aria-hidden="true" className={`mt-0.5 font-mono-tech text-xs ${colorClass}`}>
+                        <li key={bullet} className="flex gap-2.5">
+                          <span aria-hidden="true" className={`mt-0.5 font-mono-tech text-xs font-bold ${colorClass}`}>
                             —
                           </span>
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )
 
-                    <div className="mt-5 flex flex-wrap gap-2">
+                const skillsCard = (
+                  <div className="glass-card p-5 sm:p-6">
+                    <div className="mb-3 flex items-center justify-between border-b border-[var(--color-grid)] pb-2">
+                      <span className={`font-mono-tech text-[11px] font-bold uppercase tracking-widest ${colorClass}`}>
+                        Skills Learned
+                      </span>
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">
+                        {item.tags.length} skills
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {item.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--color-ink)]"
+                          className="border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[var(--color-ink)]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </article>
-              )
-            })}
+                )
+
+                return (
+                  <article
+                    key={`${item.role}-${item.company}`}
+                    className="relative grid items-center gap-6 pl-11 md:grid-cols-12 md:gap-10 md:pl-0"
+                  >
+                    {/* Timeline Node on Spine */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-6 left-4 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-[var(--bg-paper)] shadow ${dotBgClass} md:top-1/2 md:left-1/2 md:-translate-y-1/2`}
+                    />
+
+                    {/* Left Side (Role on even rows, Skills on odd rows) */}
+                    <div className="md:col-span-5">
+                      {isEven ? roleCard : skillsCard}
+                    </div>
+
+                    {/* Center Spacer */}
+                    <div className="hidden md:col-span-2 md:flex md:justify-center">
+                      <span className="border border-[var(--color-grid)] bg-[var(--bg-paper)] px-2.5 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[var(--color-secondary)]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    {/* Right Side (Skills on even rows, Role on odd rows) */}
+                    <div className="md:col-span-5">
+                      {isEven ? skillsCard : roleCard}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
           </div>
         </section>
 
@@ -907,7 +971,7 @@ export default function App() {
         <section id="contact" tabIndex={-1} className="border-t border-[var(--color-grid)] py-20 outline-none sm:py-28">
           <SectionHeader num="05" label="Contact" title="Let’s Talk" accentClass="text-[#E11D48]" />
 
-          <div className="relative border border-[var(--color-grid)] bg-[var(--bg-paper-soft)] p-8 sm:p-12">
+          <div className="glass-card relative p-8 sm:p-12">
             <CornerCrosshairs />
             <p className="font-mono-tech text-xs uppercase tracking-widest text-[#E11D48]">
               Have a project or role in mind?

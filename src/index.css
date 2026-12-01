@@ -3,7 +3,11 @@
 :root {
   --bg-paper: #eae6dc;
   --bg-paper-soft: #e2ddd1;
-  --bg-header: rgba(234, 230, 220, 0.9);
+  --bg-header: rgba(234, 230, 220, 0.72);
+  --glass-bg: rgba(248, 245, 239, 0.58);
+  --glass-bg-strong: rgba(252, 250, 246, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --glass-shadow: 0 10px 32px rgba(17, 17, 17, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
   --color-ink: #111111;
   --color-secondary: #66645f;
   --color-grid: #c8c4b9;
@@ -14,7 +18,11 @@
 :root[data-theme="dark"] {
   --bg-paper: #121211;
   --bg-paper-soft: #1c1c1a;
-  --bg-header: rgba(18, 18, 17, 0.9);
+  --bg-header: rgba(18, 18, 17, 0.72);
+  --glass-bg: rgba(30, 30, 28, 0.58);
+  --glass-bg-strong: rgba(38, 38, 35, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --color-ink: #eae6dc;
   --color-secondary: #a8a49c;
   --color-grid: #2f2e2b;
@@ -46,8 +54,31 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-paper);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(232, 93, 63, 0.08), transparent 36%),
+    radial-gradient(circle at 86% 28%, rgba(13, 148, 136, 0.08), transparent 38%),
+    radial-gradient(circle at 50% 72%, rgba(53, 92, 255, 0.07), transparent 42%);
+  background-attachment: fixed;
   color: var(--color-ink);
   overflow-x: hidden;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1rem;
+}
+
+.glass-card-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1rem;
 }
 
 ::selection {
